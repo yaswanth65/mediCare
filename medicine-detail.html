@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medicine Details - MediCare</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #4f46e5;
+        --primary-light: #6366f1;
+        --primary-dark: #3730a3;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --background: #f9fafb;
+        --surface: #ffffff;
+        --text: #111827;
+        --text-secondary: #6b7280;
+        --border: #e5e7eb;
+        --radius: 12px;
+        --radius-lg: 16px;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+        --transition: all 200ms ease-out;
+        --transition-slow: all 400ms ease-out;
+      }
+
+      .dark {
+        --background: #111827;
+        --surface: #1f2937;
+        --text: #f9fafb;
+        --text-secondary: #9ca3af;
+        --border: #374151;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--background);
+        color: var(--text);
+        min-height: 100vh;
+        transition: var(--transition-slow);
+      }
+
+      /* Header */
+      .header {
+        background: var(--surface);
+        padding: 16px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        animation: slideDown 0.5s ease-out;
+      }
+
+      @keyframes slideDown {
+        0% {
+          transform: translateY(-100%);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .back-btn {
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--text);
+        padding: 8px;
+        border-radius: 8px;
+        transition: var(--transition);
+      }
+
+      .back-btn:hover {
+        background: var(--background);
+      }
+
+      .header-title {
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .more-btn {
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        color: var(--text-secondary);
+        padding: 8px;
+        border-radius: 8px;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .more-btn:hover {
+        background: var(--background);
+        color: var(--text);
+      }
+
+      /* Dropdown Menu */
+      .dropdown {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: var(--surface);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-lg);
+        min-width: 150px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: var(--transition);
+        z-index: 20;
+      }
+
+      .dropdown.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .dropdown-item {
+        padding: 12px 16px;
+        cursor: pointer;
+        transition: var(--transition);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .dropdown-item:last-child {
+        border-bottom: none;
+      }
+
+      .dropdown-item:hover {
+        background: var(--background);
+      }
+
+      .dropdown-item:first-child {
+        border-radius: var(--radius) var(--radius) 0 0;
+      }
+
+      .dropdown-item:last-child {
+        border-radius: 0 0 var(--radius) var(--radius);
+      }
+
+      /* Main Content */
+      .main {
+        padding: 24px;
+        max-width: 600px;
+        margin: 0 auto;
+        animation: fadeInUp 0.6s ease-out 0.2s both;
+      }
+
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Medicine Hero */
+      .medicine-hero {
+        text-align: center;
+        margin-bottom: 32px;
+        animation: scaleIn 0.8s ease-out 0.4s both;
+      }
+
+      @keyframes scaleIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .medicine-icon-large {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 24px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        border-radius: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        color: white;
+        animation: pulse 3s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .medicine-name-large {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .medicine-dose-large {
+        font-size: 18px;
+        color: var(--text-secondary);
+      }
+
+      /* Section */
+      .section {
+        margin-bottom: 32px;
+        animation: slideInLeft 0.6s ease-out;
+      }
+
+      .section:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .section:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      .section:nth-child(4) {
+        animation-delay: 0.6s;
+      }
+
+      @keyframes slideInLeft {
+        0% {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .section-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .section-content {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        padding: 24px;
+        box-shadow: var(--shadow);
+      }
+
+      /* Schedule List */
+      .schedule-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .schedule-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .schedule-item:last-child {
+        border-bottom: none;
+      }
+
+      .schedule-time {
+        font-weight: 600;
+        color: var(--primary);
+        min-width: 80px;
+      }
+
+      .schedule-period {
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+
+      /* Weekly Progress */
+      .weekly-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .day-item {
+        text-align: center;
+        padding: 12px 8px;
+        border-radius: var(--radius);
+        transition: var(--transition);
+      }
+
+      .day-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        margin-bottom: 8px;
+      }
+
+      .day-status {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        font-size: 16px;
+        font-weight: 600;
+        transition: var(--transition);
+        animation: popIn 0.3s ease-out;
+      }
+
+      .day-status.taken {
+        background: var(--success);
+        color: white;
+      }
+
+      .day-status.missed {
+        background: var(--danger);
+        color: white;
+      }
+
+      .day-status.pending {
+        background: var(--border);
+        color: var(--text-secondary);
+      }
+
+      @keyframes popIn {
+        0% {
+          transform: scale(0);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .day-item:nth-child(1) .day-status {
+        animation-delay: 0.1s;
+      }
+      .day-item:nth-child(2) .day-status {
+        animation-delay: 0.2s;
+      }
+      .day-item:nth-child(3) .day-status {
+        animation-delay: 0.3s;
+      }
+      .day-item:nth-child(4) .day-status {
+        animation-delay: 0.4s;
+      }
+      .day-item:nth-child(5) .day-status {
+        animation-delay: 0.5s;
+      }
+      .day-item:nth-child(6) .day-status {
+        animation-delay: 0.6s;
+      }
+      .day-item:nth-child(7) .day-status {
+        animation-delay: 0.7s;
+      }
+
+      /* Adherence */
+      .adherence-stats {
+        text-align: center;
+        margin-bottom: 16px;
+      }
+
+      .adherence-percentage {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--success);
+        margin-bottom: 8px;
+      }
+
+      .adherence-label {
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+
+      .progress-bar {
+        width: 100%;
+        height: 12px;
+        background: var(--border);
+        border-radius: 6px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--success), #059669);
+        border-radius: 6px;
+        transition: width 1s ease-out;
+        animation: fillProgress 1.5s ease-out 0.5s both;
+      }
+
+      @keyframes fillProgress {
+        0% {
+          width: 0%;
+        }
+        100% {
+          width: 85%;
+        }
+      }
+
+      /* Action Buttons */
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 32px;
+      }
+
+      .action-btn {
+        padding: 16px 24px;
+        border: none;
+        border-radius: var(--radius);
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        text-align: center;
+        text-decoration: none;
+        display: block;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .btn-danger {
+        background: transparent;
+        color: var(--danger);
+        border: 2px solid var(--danger);
+      }
+
+      .btn-danger:hover {
+        background: var(--danger);
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      /* Modal */
+      .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+      }
+
+      .modal.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal-content {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        padding: 32px;
+        max-width: 400px;
+        width: 90%;
+        text-align: center;
+        transform: scale(0.9);
+        transition: var(--transition);
+      }
+
+      .modal.show .modal-content {
+        transform: scale(1);
+      }
+
+      .modal-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+
+      .modal-message {
+        color: var(--text-secondary);
+        margin-bottom: 24px;
+        line-height: 1.5;
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 12px;
+      }
+
+      .modal-btn {
+        flex: 1;
+        padding: 12px 24px;
+        border: none;
+        border-radius: var(--radius);
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .modal-btn.cancel {
+        background: var(--border);
+        color: var(--text);
+      }
+
+      .modal-btn.delete {
+        background: var(--danger);
+        color: white;
+      }
+
+      .modal-btn:hover {
+        transform: translateY(-1px);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .main {
+          padding: 16px;
+        }
+
+        .medicine-icon-large {
+          width: 100px;
+          height: 100px;
+          font-size: 40px;
+        }
+
+        .medicine-name-large {
+          font-size: 28px;
+        }
+
+        .weekly-grid {
+          gap: 6px;
+        }
+
+        .day-status {
+          width: 28px;
+          height: 28px;
+          font-size: 14px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .header {
+          padding: 12px 16px;
+        }
+
+        .main {
+          padding: 12px;
+        }
+
+        .section-content {
+          padding: 16px;
+        }
+
+        .modal-content {
+          padding: 24px 16px;
+        }
+
+        .modal-actions {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <button class="back-btn" onclick="goBack()">←</button>
+        <h1 class="header-title" id="headerTitle">Aspirin</h1>
+      </div>
+      <div class="more-btn" onclick="toggleDropdown()">
+        ⋯
+        <div class="dropdown" id="dropdown">
+          <div
+            class="dropdown-item"
+            onclick="shareMedicine()"
+            data-translate="share"
+          >
+            Share
+          </div>
+          <div
+            class="dropdown-item"
+            onclick="duplicateMedicine()"
+            data-translate="duplicate"
+          >
+            Duplicate
+          </div>
+          <div
+            class="dropdown-item"
+            onclick="exportData()"
+            data-translate="export"
+          >
+            Export
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Medicine Hero -->
+      <section class="medicine-hero">
+        <div class="medicine-icon-large">💊</div>
+        <h1 class="medicine-name-large" id="medicineName">Aspirin</h1>
+        <p class="medicine-dose-large" id="medicineDose">
+          500mg • 1 tablet, twice daily
+        </p>
+      </section>
+
+      <!-- Schedule Section -->
+      <section class="section">
+        <h2 class="section-title">
+          ⏰ <span data-translate="schedule">Schedule</span>
+        </h2>
+        <div class="section-content">
+          <div class="schedule-list">
+            <div class="schedule-item">
+              <div class="schedule-time">8:00</div>
+              <div class="schedule-period" data-translate="morning">
+                Morning
+              </div>
+            </div>
+            <div class="schedule-item">
+              <div class="schedule-time">8:00</div>
+              <div class="schedule-period" data-translate="evening">
+                Evening
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Weekly Progress -->
+      <section class="section">
+        <h2 class="section-title">
+          📊 <span data-translate="this-week">This Week</span>
+        </h2>
+        <div class="section-content">
+          <div class="weekly-grid">
+            <div class="day-item">
+              <div class="day-label" data-translate="mon">Mon</div>
+              <div class="day-status taken">✓</div>
+            </div>
+            <div class="day-item">
+              <div class="day-label" data-translate="tue">Tue</div>
+              <div class="day-status taken">✓</div>
+            </div>
+            <div class="day-item">
+              <div class="day-label" data-translate="wed">Wed</div>
+              <div class="day-status taken">✓</div>
+            </div>
+            <div class="day-item">
+              <div class="day-label" data-translate="thu">Thu</div>
+              <div class="day-status taken">✓</div>
+            </div>
+            <div class="day-item">
+              <div class="day-label" data-translate="fri">Fri</div>
+              <div class="day-status taken">✓</div>
+            </div>
+            <div class="day-item">
+              <div class="day-label" data-translate="sat">Sat</div>
+              <div class="day-status missed">✗</div>
+            </div>
+            <div class="day-item">
+              <div class="day-label" data-translate="sun">Sun</div>
+              <div class="day-status pending">—</div>
+            </div>
+          </div>
+
+          <div class="adherence-stats">
+            <div class="adherence-percentage">85%</div>
+            <div class="adherence-label" data-translate="adherence">
+              Adherence
+            </div>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button
+          class="action-btn btn-primary"
+          onclick="editMedicine()"
+          data-translate="edit"
+        >
+          Edit
+        </button>
+        <button
+          class="action-btn btn-danger"
+          onclick="showDeleteModal()"
+          data-translate="delete"
+        >
+          Delete
+        </button>
+      </div>
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal" id="deleteModal">
+      <div class="modal-content">
+        <h3 class="modal-title" data-translate="confirm-delete">
+          Are you sure?
+        </h3>
+        <p class="modal-message" data-translate="delete-warning">
+          This will permanently delete this medicine and all its history. This
+          action cannot be undone.
+        </p>
+        <div class="modal-actions">
+          <button
+            class="modal-btn cancel"
+            onclick="hideDeleteModal()"
+            data-translate="cancel"
+          >
+            Cancel
+          </button>
+          <button
+            class="modal-btn delete"
+            onclick="deleteMedicine()"
+            data-translate="delete"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Multi-language support
+      const translations = {
+        en: {
+          share: "Share",
+          duplicate: "Duplicate",
+          export: "Export",
+          schedule: "Schedule",
+          morning: "Morning",
+          evening: "Evening",
+          "this-week": "This Week",
+          mon: "Mon",
+          tue: "Tue",
+          wed: "Wed",
+          thu: "Thu",
+          fri: "Fri",
+          sat: "Sat",
+          sun: "Sun",
+          adherence: "Adherence",
+          edit: "Edit",
+          delete: "Delete",
+          "confirm-delete": "Are you sure?",
+          "delete-warning":
+            "This will permanently delete this medicine and all its history. This action cannot be undone.",
+          cancel: "Cancel",
+        },
+        es: {
+          share: "Compartir",
+          duplicate: "Duplicar",
+          export: "Exportar",
+          schedule: "Horario",
+          morning: "Mañana",
+          evening: "Noche",
+          "this-week": "Esta Semana",
+          mon: "Lun",
+          tue: "Mar",
+          wed: "Mié",
+          thu: "Jue",
+          fri: "Vie",
+          sat: "Sáb",
+          sun: "Dom",
+          adherence: "Adherencia",
+          edit: "Editar",
+          delete: "Eliminar",
+          "confirm-delete": "¿Estás seguro?",
+          "delete-warning":
+            "Esto eliminará permanentemente esta medicina y todo su historial. Esta acción no se puede deshacer.",
+          cancel: "Cancelar",
+        },
+        fr: {
+          share: "Partager",
+          duplicate: "Dupliquer",
+          export: "Exporter",
+          schedule: "Horaire",
+          morning: "Matin",
+          evening: "Soir",
+          "this-week": "Cette Semaine",
+          mon: "Lun",
+          tue: "Mar",
+          wed: "Mer",
+          thu: "Jeu",
+          fri: "Ven",
+          sat: "Sam",
+          sun: "Dim",
+          adherence: "Adhérence",
+          edit: "Modifier",
+          delete: "Supprimer",
+          "confirm-delete": "Êtes-vous sûr?",
+          "delete-warning":
+            "Cela supprimera définitivement ce médicament et tout son historique. Cette action ne peut pas être annulée.",
+          cancel: "Annuler",
+        },
+        de: {
+          share: "Teilen",
+          duplicate: "Duplizieren",
+          export: "Exportieren",
+          schedule: "Zeitplan",
+          morning: "Morgen",
+          evening: "Abend",
+          "this-week": "Diese Woche",
+          mon: "Mo",
+          tue: "Di",
+          wed: "Mi",
+          thu: "Do",
+          fri: "Fr",
+          sat: "Sa",
+          sun: "So",
+          adherence: "Einhaltung",
+          edit: "Bearbeiten",
+          delete: "Löschen",
+          "confirm-delete": "Sind Sie sicher?",
+          "delete-warning":
+            "Dies wird dieses Medikament und seine gesamte Geschichte dauerhaft löschen. Diese Aktion kann nicht rückgängig gemacht werden.",
+          cancel: "Abbrechen",
+        },
+        hi: {
+          share: "साझा करें",
+          duplicate: "डुप्लिकेट",
+          export: "निर्यात",
+          schedule: "कार्यक्रम",
+          morning: "सुबह",
+          evening: "शाम",
+          "this-week": "इस सप्ताह",
+          mon: "सोम",
+          tue: "मंग",
+          wed: "बुध",
+          thu: "गुरु",
+          fri: "शुक्र",
+          sat: "शनि",
+          sun: "रवि",
+          adherence: "पालन",
+          edit: "संपादित करें",
+          delete: "हटाएं",
+          "confirm-delete": "क्या आप वाकई चाहते हैं?",
+          "delete-warning":
+            "यह इस दवा और इसके सभी इतिहास को स्थायी रूप से हटा देगा। इस क्रिया को पूर्ववत नहीं किया जा सकता।",
+          cancel: "रद्द करें",
+        },
+        zh: {
+          share: "分享",
+          duplicate: "复制",
+          export: "导出",
+          schedule: "时间表",
+          morning: "早上",
+          evening: "晚上",
+          "this-week": "本周",
+          mon: "周一",
+          tue: "周二",
+          wed: "周三",
+          thu: "周四",
+          fri: "周五",
+          sat: "周六",
+          sun: "周日",
+          adherence: "依从性",
+          edit: "编辑",
+          delete: "删除",
+          "confirm-delete": "您确定吗？",
+          "delete-warning":
+            "这将永久删除此药物及其所有历史记录。此操作无法撤消。",
+          cancel: "取消",
+        },
+      };
+
+      let currentLanguage = "en";
+
+      function updateLanguage() {
+        const elements = document.querySelectorAll("[data-translate]");
+        elements.forEach((element) => {
+          const key = element.getAttribute("data-translate");
+          if (
+            translations[currentLanguage] &&
+            translations[currentLanguage][key]
+          ) {
+            element.textContent = translations[currentLanguage][key];
+          }
+        });
+      }
+
+      function toggleDropdown() {
+        const dropdown = document.getElementById("dropdown");
+        dropdown.classList.toggle("show");
+      }
+
+      function showDeleteModal() {
+        const modal = document.getElementById("deleteModal");
+        modal.classList.add("show");
+      }
+
+      function hideDeleteModal() {
+        const modal = document.getElementById("deleteModal");
+        modal.classList.remove("show");
+      }
+
+      function deleteMedicine() {
+        const deleteBtn = document.querySelector(".modal-btn.delete");
+        deleteBtn.textContent = "Deleting...";
+        deleteBtn.disabled = true;
+
+        setTimeout(() => {
+          showToast("Medicine deleted successfully", "success");
+          setTimeout(() => {
+            window.location.href = "medicines-list.html";
+          }, 1500);
+        }, 800);
+      }
+
+      function editMedicine() {
+        window.location.href = "add-medicine.html?edit=true";
+      }
+
+      function shareMedicine() {
+        toggleDropdown();
+        showToast("Share feature coming soon!", "info");
+      }
+
+      function duplicateMedicine() {
+        toggleDropdown();
+        showToast("Medicine duplicated successfully!", "success");
+      }
+
+      function exportData() {
+        toggleDropdown();
+        showToast("Export feature coming soon!", "info");
+      }
+
+      function goBack() {
+        window.location.href = "medicines-list.html";
+      }
+
+      function showToast(message, type = "success") {
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.textContent = message;
+
+        const colors = {
+          success: "#10B981",
+          warning: "#F59E0B",
+          error: "#EF4444",
+          info: "#4F46E5",
+        };
+
+        toast.style.cssText = `
+                position: fixed;
+                top: 24px;
+                right: 24px;
+                background: ${colors[type] || colors.success};
+                color: white;
+                padding: 16px 24px;
+                border-radius: 12px;
+                font-weight: 500;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+                z-index: 1000;
+                transform: translateX(100%);
+                transition: transform 300ms ease-out;
+            `;
+
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.transform = "translateX(0)";
+        }, 100);
+
+        setTimeout(() => {
+          toast.style.transform = "translateX(100%)";
+          setTimeout(() => {
+            if (document.body.contains(toast)) {
+              document.body.removeChild(toast);
+            }
+          }, 300);
+        }, 3000);
+      }
+
+      // Load medicine data from URL params
+      function loadMedicineData() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const medicineId = urlParams.get("id");
+
+        // Sample medicine data
+        const medicines = {
+          aspirin: {
+            name: "Aspirin",
+            dose: "500mg • 1 tablet, twice daily",
+            icon: "💊",
+          },
+          metformin: {
+            name: "Metformin",
+            dose: "500mg • 2 tablets, three times daily",
+            icon: "💊",
+          },
+          "vitamin-d": {
+            name: "Vitamin D",
+            dose: "1000 IU • 1 capsule, once daily",
+            icon: "🟡",
+          },
+        };
+
+        const medicine = medicines[medicineId] || medicines["aspirin"];
+
+        document.getElementById("headerTitle").textContent = medicine.name;
+        document.getElementById("medicineName").textContent = medicine.name;
+        document.getElementById("medicineDose").textContent = medicine.dose;
+        document.querySelector(".medicine-icon-large").textContent =
+          medicine.icon;
+      }
+
+      // Close dropdown when clicking outside
+      document.addEventListener("click", function (event) {
+        const moreBtn = document.querySelector(".more-btn");
+        const dropdown = document.getElementById("dropdown");
+
+        if (!moreBtn.contains(event.target)) {
+          dropdown.classList.remove("show");
+        }
+      });
+
+      // Close modal when clicking outside
+      document.addEventListener("click", function (event) {
+        const modal = document.getElementById("deleteModal");
+        const modalContent = document.querySelector(".modal-content");
+
+        if (event.target === modal) {
+          hideDeleteModal();
+        }
+      });
+
+      // Dark mode check
+      function checkDarkMode() {
+        const isDark = localStorage.getItem("medicare-dark-mode") === "true";
+        if (isDark) {
+          document.body.classList.add("dark");
+        }
+      }
+
+      // Load language preference
+      function loadLanguagePreference() {
+        const savedLanguage = localStorage.getItem("medicare-language");
+        if (savedLanguage && translations[savedLanguage]) {
+          currentLanguage = savedLanguage;
+          updateLanguage();
+        }
+      }
+
+      // Initialize
+      window.addEventListener("load", function () {
+        loadMedicineData();
+        checkDarkMode();
+        loadLanguagePreference();
+      });
+    </script>
+  </body>
+</html>

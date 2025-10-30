@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Medicines - MediCare</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #4f46e5;
+        --primary-light: #6366f1;
+        --primary-dark: #3730a3;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --background: #f9fafb;
+        --surface: #ffffff;
+        --text: #111827;
+        --text-secondary: #6b7280;
+        --border: #e5e7eb;
+        --radius: 12px;
+        --radius-lg: 16px;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+        --transition: all 200ms ease-out;
+        --transition-slow: all 400ms ease-out;
+      }
+
+      .dark {
+        --background: #111827;
+        --surface: #1f2937;
+        --text: #f9fafb;
+        --text-secondary: #9ca3af;
+        --border: #374151;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--background);
+        color: var(--text);
+        min-height: 100vh;
+        transition: var(--transition-slow);
+      }
+
+      /* Header */
+      .header {
+        background: var(--surface);
+        padding: 16px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        animation: slideDown 0.5s ease-out;
+      }
+
+      @keyframes slideDown {
+        0% {
+          transform: translateY(-100%);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .back-btn {
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--text);
+        padding: 8px;
+        border-radius: 8px;
+        transition: var(--transition);
+      }
+
+      .back-btn:hover {
+        background: var(--background);
+      }
+
+      .header-title {
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .add-btn {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .add-btn:hover {
+        background: var(--primary-dark);
+        transform: translateY(-1px);
+      }
+
+      /* Main Content */
+      .main {
+        padding: 24px;
+        max-width: 800px;
+        margin: 0 auto;
+        animation: fadeInUp 0.6s ease-out 0.2s both;
+      }
+
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Search Section */
+      .search-section {
+        margin-bottom: 24px;
+      }
+
+      .search-container {
+        position: relative;
+        margin-bottom: 16px;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 16px 20px 16px 48px;
+        border: 2px solid var(--border);
+        border-radius: var(--radius-lg);
+        font-size: 16px;
+        background: var(--surface);
+        color: var(--text);
+        transition: var(--transition);
+      }
+
+      .search-input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-secondary);
+        font-size: 20px;
+      }
+
+      /* Filter Tabs */
+      .filter-tabs {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 4px;
+      }
+
+      .filter-tab {
+        padding: 12px 24px;
+        border: 2px solid var(--border);
+        border-radius: 24px;
+        background: var(--surface);
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: var(--transition);
+        font-weight: 500;
+        white-space: nowrap;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .filter-tab::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(79, 70, 229, 0.1),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .filter-tab:hover::before {
+        left: 100%;
+      }
+
+      .filter-tab:hover {
+        border-color: var(--primary);
+        transform: translateY(-1px);
+      }
+
+      .filter-tab.active {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+      }
+
+      /* Medicine List */
+      .medicines-list {
+        margin-top: 24px;
+      }
+
+      .medicine-card {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        padding: 20px;
+        margin-bottom: 16px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        animation: slideInUp 0.5s ease-out;
+      }
+
+      .medicine-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .medicine-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .medicine-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .medicine-card:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .medicine-card:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+      .medicine-card:nth-child(6) {
+        animation-delay: 0.6s;
+      }
+
+      @keyframes slideInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .medicine-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .medicine-card:hover::before {
+        left: 100%;
+      }
+
+      .medicine-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .medicine-card.hidden {
+        display: none;
+      }
+
+      .medicine-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 12px;
+      }
+
+      .medicine-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--radius);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        flex-shrink: 0;
+        position: relative;
+      }
+
+      .medicine-icon.active {
+        background: linear-gradient(135deg, var(--success), #059669);
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      .medicine-icon.paused {
+        background: linear-gradient(135deg, var(--text-secondary), #6b7280);
+      }
+
+      .medicine-icon.missed {
+        background: linear-gradient(135deg, var(--danger), #dc2626);
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .medicine-info {
+        flex: 1;
+      }
+
+      .medicine-name {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .medicine-dose {
+        font-size: 14px;
+        color: var(--text-secondary);
+        margin-bottom: 8px;
+      }
+
+      .medicine-next {
+        font-size: 14px;
+        color: var(--primary);
+        font-weight: 500;
+      }
+
+      .medicine-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .edit-btn {
+        background: rgba(79, 70, 229, 0.1);
+        color: var(--primary);
+        border: 1px solid var(--primary);
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .edit-btn:hover {
+        background: var(--primary);
+        color: white;
+        transform: scale(1.05);
+      }
+
+      .status-badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 10px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .status-active {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--success);
+      }
+
+      .status-paused {
+        background: rgba(107, 114, 128, 0.1);
+        color: var(--text-secondary);
+      }
+
+      .status-missed {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--danger);
+      }
+
+      /* Empty State */
+      .empty-state {
+        text-align: center;
+        padding: 48px 24px;
+        color: var(--text-secondary);
+        animation: fadeIn 0.5s ease-out;
+      }
+
+      .empty-icon {
+        font-size: 64px;
+        margin-bottom: 16px;
+        opacity: 0.5;
+      }
+
+      .empty-message {
+        font-size: 18px;
+        margin-bottom: 8px;
+      }
+
+      .empty-subtitle {
+        font-size: 14px;
+      }
+
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .main {
+          padding: 16px;
+        }
+
+        .header {
+          padding: 12px 16px;
+        }
+
+        .medicine-card {
+          padding: 16px;
+        }
+
+        .medicine-header {
+          gap: 12px;
+        }
+
+        .medicine-icon {
+          width: 40px;
+          height: 40px;
+          font-size: 20px;
+        }
+
+        .filter-tabs {
+          gap: 4px;
+        }
+
+        .filter-tab {
+          padding: 8px 16px;
+          font-size: 14px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .medicine-actions {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+
+        .edit-btn {
+          font-size: 11px;
+          padding: 6px 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <button class="back-btn" onclick="goBack()">←</button>
+        <h1 class="header-title" data-translate="my-medicines">My Medicines</h1>
+      </div>
+      <button class="add-btn" onclick="goToAddMedicine()">
+        <span>+</span>
+        <span data-translate="add">Add</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Search Section -->
+      <section class="search-section">
+        <div class="search-container">
+          <div class="search-icon">🔍</div>
+          <input
+            type="text"
+            class="search-input"
+            id="searchInput"
+            placeholder="Search medicines..."
+            data-translate-placeholder="search-medicines"
+          />
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs">
+          <div
+            class="filter-tab active"
+            data-filter="all"
+            onclick="filterMedicines('all')"
+          >
+            <span data-translate="all">All</span>
+          </div>
+          <div
+            class="filter-tab"
+            data-filter="active"
+            onclick="filterMedicines('active')"
+          >
+            <span data-translate="active">Active</span>
+          </div>
+          <div
+            class="filter-tab"
+            data-filter="paused"
+            onclick="filterMedicines('paused')"
+          >
+            <span data-translate="paused">Paused</span>
+          </div>
+          <div
+            class="filter-tab"
+            data-filter="missed"
+            onclick="filterMedicines('missed')"
+          >
+            <span data-translate="missed">Missed</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Medicines List -->
+      <section class="medicines-list" id="medicinesList">
+        <div class="medicine-card" data-status="active" data-name="aspirin">
+          <div class="medicine-header">
+            <div class="medicine-icon active">💊</div>
+            <div class="medicine-info">
+              <div class="medicine-name">Aspirin</div>
+              <div class="medicine-dose">1 tablet, 2x daily</div>
+              <div class="medicine-next">Next: 8:00 PM</div>
+            </div>
+            <div class="medicine-actions">
+              <span
+                class="status-badge status-active"
+                data-translate="active-status"
+                >Active</span
+              >
+              <button
+                class="edit-btn"
+                onclick="editMedicine(event, 'aspirin')"
+                data-translate="edit"
+              >
+                Edit
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="medicine-card" data-status="active" data-name="metformin">
+          <div class="medicine-header">
+            <div class="medicine-icon active">💊</div>
+            <div class="medicine-info">
+              <div class="medicine-name">Metformin</div>
+              <div class="medicine-dose">2 tablets, 3x daily</div>
+              <div class="medicine-next">Next: 2:00 PM</div>
+            </div>
+            <div class="medicine-actions">
+              <span
+                class="status-badge status-active"
+                data-translate="active-status"
+                >Active</span
+              >
+              <button
+                class="edit-btn"
+                onclick="editMedicine(event, 'metformin')"
+                data-translate="edit"
+              >
+                Edit
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="medicine-card" data-status="active" data-name="vitamin-d">
+          <div class="medicine-header">
+            <div class="medicine-icon active">🟡</div>
+            <div class="medicine-info">
+              <div class="medicine-name">Vitamin D</div>
+              <div class="medicine-dose">1 capsule, 1x daily</div>
+              <div class="medicine-next">Next: 8:00 PM</div>
+            </div>
+            <div class="medicine-actions">
+              <span
+                class="status-badge status-active"
+                data-translate="active-status"
+                >Active</span
+              >
+              <button
+                class="edit-btn"
+                onclick="editMedicine(event, 'vitamin-d')"
+                data-translate="edit"
+              >
+                Edit
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="medicine-card" data-status="paused" data-name="ibuprofen">
+          <div class="medicine-header">
+            <div class="medicine-icon paused">💊</div>
+            <div class="medicine-info">
+              <div class="medicine-name">Ibuprofen</div>
+              <div class="medicine-dose">1 tablet, as needed</div>
+              <div class="medicine-next">Paused</div>
+            </div>
+            <div class="medicine-actions">
+              <span
+                class="status-badge status-paused"
+                data-translate="paused-status"
+                >Paused</span
+              >
+              <button
+                class="edit-btn"
+                onclick="editMedicine(event, 'ibuprofen')"
+                data-translate="edit"
+              >
+                Edit
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="medicine-card" data-status="missed" data-name="lisinopril">
+          <div class="medicine-header">
+            <div class="medicine-icon missed">💊</div>
+            <div class="medicine-info">
+              <div class="medicine-name">Lisinopril</div>
+              <div class="medicine-dose">1 tablet, 1x daily</div>
+              <div class="medicine-next">Missed: 8:00 AM</div>
+            </div>
+            <div class="medicine-actions">
+              <span
+                class="status-badge status-missed"
+                data-translate="missed-status"
+                >Missed</span
+              >
+              <button
+                class="edit-btn"
+                onclick="editMedicine(event, 'lisinopril')"
+                data-translate="edit"
+              >
+                Edit
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="medicine-card" data-status="active" data-name="calcium">
+          <div class="medicine-header">
+            <div class="medicine-icon active">🟡</div>
+            <div class="medicine-info">
+              <div class="medicine-name">Calcium</div>
+              <div class="medicine-dose">2 tablets, 1x daily</div>
+              <div class="medicine-next">Next: 7:00 PM</div>
+            </div>
+            <div class="medicine-actions">
+              <span
+                class="status-badge status-active"
+                data-translate="active-status"
+                >Active</span
+              >
+              <button
+                class="edit-btn"
+                onclick="editMedicine(event, 'calcium')"
+                data-translate="edit"
+              >
+                Edit
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Empty State (hidden by default) -->
+      <div class="empty-state" id="emptyState" style="display: none">
+        <div class="empty-icon">💊</div>
+        <div class="empty-message" data-translate="no-medicines">
+          No medicines found
+        </div>
+        <div class="empty-subtitle" data-translate="try-different-search">
+          Try a different search or filter
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // Multi-language support
+      const translations = {
+        en: {
+          "my-medicines": "My Medicines",
+          add: "Add",
+          "search-medicines": "Search medicines...",
+          all: "All",
+          active: "Active",
+          paused: "Paused",
+          missed: "Missed",
+          "active-status": "Active",
+          "paused-status": "Paused",
+          "missed-status": "Missed",
+          edit: "Edit",
+          "no-medicines": "No medicines found",
+          "try-different-search": "Try a different search or filter",
+        },
+        es: {
+          "my-medicines": "Mis Medicinas",
+          add: "Agregar",
+          "search-medicines": "Buscar medicinas...",
+          all: "Todas",
+          active: "Activas",
+          paused: "Pausadas",
+          missed: "Perdidas",
+          "active-status": "Activa",
+          "paused-status": "Pausada",
+          "missed-status": "Perdida",
+          edit: "Editar",
+          "no-medicines": "No se encontraron medicinas",
+          "try-different-search": "Pruebe una búsqueda o filtro diferente",
+        },
+        fr: {
+          "my-medicines": "Mes Médicaments",
+          add: "Ajouter",
+          "search-medicines": "Rechercher des médicaments...",
+          all: "Tous",
+          active: "Actifs",
+          paused: "En pause",
+          missed: "Manqués",
+          "active-status": "Actif",
+          "paused-status": "En pause",
+          "missed-status": "Manqué",
+          edit: "Modifier",
+          "no-medicines": "Aucun médicament trouvé",
+          "try-different-search":
+            "Essayez une recherche ou un filtre différent",
+        },
+        de: {
+          "my-medicines": "Meine Medikamente",
+          add: "Hinzufügen",
+          "search-medicines": "Medikamente suchen...",
+          all: "Alle",
+          active: "Aktiv",
+          paused: "Pausiert",
+          missed: "Verpasst",
+          "active-status": "Aktiv",
+          "paused-status": "Pausiert",
+          "missed-status": "Verpasst",
+          edit: "Bearbeiten",
+          "no-medicines": "Keine Medikamente gefunden",
+          "try-different-search": "Versuchen Sie eine andere Suche oder Filter",
+        },
+        hi: {
+          "my-medicines": "मेरी दवाइयां",
+          add: "जोड़ें",
+          "search-medicines": "दवाइयां खोजें...",
+          all: "सभी",
+          active: "सक्रिय",
+          paused: "रोका गया",
+          missed: "छूटा",
+          "active-status": "सक्रिय",
+          "paused-status": "रोका गया",
+          "missed-status": "छूटा",
+          edit: "संपादित करें",
+          "no-medicines": "कोई दवाइयां नहीं मिलीं",
+          "try-different-search": "एक अलग खोज या फिल्टर आज़माएं",
+        },
+        zh: {
+          "my-medicines": "我的药物",
+          add: "添加",
+          "search-medicines": "搜索药物...",
+          all: "全部",
+          active: "活跃",
+          paused: "暂停",
+          missed: "错过",
+          "active-status": "活跃",
+          "paused-status": "暂停",
+          "missed-status": "错过",
+          edit: "编辑",
+          "no-medicines": "未找到药物",
+          "try-different-search": "尝试不同的搜索或过滤器",
+        },
+      };
+
+      let currentLanguage = "en";
+      let currentFilter = "all";
+
+      function updateLanguage() {
+        const elements = document.querySelectorAll("[data-translate]");
+        elements.forEach((element) => {
+          const key = element.getAttribute("data-translate");
+          if (
+            translations[currentLanguage] &&
+            translations[currentLanguage][key]
+          ) {
+            element.textContent = translations[currentLanguage][key];
+          }
+        });
+
+        // Update placeholder
+        const searchInput = document.getElementById("searchInput");
+        const placeholderKey = searchInput.getAttribute(
+          "data-translate-placeholder"
+        );
+        if (
+          translations[currentLanguage] &&
+          translations[currentLanguage][placeholderKey]
+        ) {
+          searchInput.placeholder =
+            translations[currentLanguage][placeholderKey];
+        }
+      }
+
+      function filterMedicines(filter) {
+        currentFilter = filter;
+
+        // Update active tab
+        document.querySelectorAll(".filter-tab").forEach((tab) => {
+          tab.classList.remove("active");
+        });
+        document
+          .querySelector(`[data-filter="${filter}"]`)
+          .classList.add("active");
+
+        // Filter medicines
+        const cards = document.querySelectorAll(".medicine-card");
+        let visibleCount = 0;
+
+        cards.forEach((card, index) => {
+          const status = card.getAttribute("data-status");
+          const shouldShow = filter === "all" || status === filter;
+
+          if (shouldShow) {
+            card.classList.remove("hidden");
+            card.style.animationDelay = `${index * 0.1}s`;
+            visibleCount++;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+
+        // Show/hide empty state
+        const emptyState = document.getElementById("emptyState");
+        if (visibleCount === 0) {
+          emptyState.style.display = "block";
+        } else {
+          emptyState.style.display = "none";
+        }
+      }
+
+      function searchMedicines() {
+        const query = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+        const cards = document.querySelectorAll(".medicine-card");
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const name = card.getAttribute("data-name").toLowerCase();
+          const medicineName = card
+            .querySelector(".medicine-name")
+            .textContent.toLowerCase();
+          const status = card.getAttribute("data-status");
+
+          const matchesSearch =
+            name.includes(query) || medicineName.includes(query);
+          const matchesFilter =
+            currentFilter === "all" || status === currentFilter;
+
+          if (matchesSearch && matchesFilter) {
+            card.classList.remove("hidden");
+            visibleCount++;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+
+        // Show/hide empty state
+        const emptyState = document.getElementById("emptyState");
+        if (visibleCount === 0) {
+          emptyState.style.display = "block";
+        } else {
+          emptyState.style.display = "none";
+        }
+      }
+
+      function editMedicine(event, medicineId) {
+        event.stopPropagation();
+
+        // Add click animation
+        const button = event.target;
+        button.style.transform = "scale(0.9)";
+
+        setTimeout(() => {
+          button.style.transform = "scale(1)";
+          window.location.href = `medicine-detail.html?id=${medicineId}`;
+        }, 150);
+      }
+
+      function goToAddMedicine() {
+        window.location.href = "add-medicine.html";
+      }
+
+      function goBack() {
+        window.location.href = "dashboard.html";
+      }
+
+      // Event listeners
+      document
+        .getElementById("searchInput")
+        .addEventListener("input", searchMedicines);
+
+      // Add click animation to medicine cards
+      document.addEventListener("click", function (e) {
+        const card = e.target.closest(".medicine-card");
+        if (card && !e.target.closest(".edit-btn")) {
+          card.style.transform = "scale(0.98)";
+          setTimeout(() => {
+            card.style.transform = "";
+            const medicineId = card.getAttribute("data-name");
+            window.location.href = `medicine-detail.html?id=${medicineId}`;
+          }, 150);
+        }
+      });
+
+      // Dark mode check
+      function checkDarkMode() {
+        const isDark = localStorage.getItem("medicare-dark-mode") === "true";
+        if (isDark) {
+          document.body.classList.add("dark");
+        }
+      }
+
+      // Load language preference
+      function loadLanguagePreference() {
+        const savedLanguage = localStorage.getItem("medicare-language");
+        if (savedLanguage && translations[savedLanguage]) {
+          currentLanguage = savedLanguage;
+          updateLanguage();
+        }
+      }
+
+      // Initialize
+      window.addEventListener("load", function () {
+        checkDarkMode();
+        loadLanguagePreference();
+      });
+    </script>
+  </body>
+</html>

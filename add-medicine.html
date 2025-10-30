@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Medicine - MediCare</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #4f46e5;
+        --primary-light: #6366f1;
+        --primary-dark: #3730a3;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --background: #f9fafb;
+        --surface: #ffffff;
+        --text: #111827;
+        --text-secondary: #6b7280;
+        --border: #e5e7eb;
+        --radius: 12px;
+        --radius-lg: 16px;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+        --transition: all 200ms ease-out;
+        --transition-slow: all 400ms ease-out;
+      }
+
+      .dark {
+        --background: #111827;
+        --surface: #1f2937;
+        --text: #f9fafb;
+        --text-secondary: #9ca3af;
+        --border: #374151;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--background);
+        color: var(--text);
+        min-height: 100vh;
+        transition: var(--transition-slow);
+      }
+
+      /* Header */
+      .header {
+        background: var(--surface);
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        animation: slideDown 0.5s ease-out;
+      }
+
+      @keyframes slideDown {
+        0% {
+          transform: translateY(-100%);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      .back-btn {
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--text);
+        padding: 8px;
+        border-radius: 8px;
+        transition: var(--transition);
+      }
+
+      .back-btn:hover {
+        background: var(--background);
+      }
+
+      .header-title {
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      /* Main Content */
+      .main {
+        padding: 24px;
+        max-width: 600px;
+        margin: 0 auto;
+        animation: fadeInUp 0.6s ease-out 0.2s both;
+      }
+
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Form Styles */
+      .form-group {
+        margin-bottom: 32px;
+        animation: slideIn 0.5s ease-out;
+      }
+
+      .form-group:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .form-group:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .form-group:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .form-group:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+      .form-group:nth-child(5) {
+        animation-delay: 0.5s;
+      }
+
+      @keyframes slideIn {
+        0% {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .form-label {
+        display: block;
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: var(--text);
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 16px;
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        font-size: 16px;
+        transition: var(--transition);
+        background: var(--surface);
+        color: var(--text);
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        transform: translateY(-1px);
+      }
+
+      .form-input.error {
+        border-color: var(--danger);
+        animation: shake 0.3s ease-in-out;
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-5px);
+        }
+        75% {
+          transform: translateX(5px);
+        }
+      }
+
+      .error-message {
+        color: var(--danger);
+        font-size: 14px;
+        margin-top: 8px;
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: var(--transition);
+      }
+
+      .error-message.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Dosage Type Selection */
+      .dosage-types {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 16px;
+      }
+
+      .dosage-type {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px 16px;
+        text-align: center;
+        cursor: pointer;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .dosage-type::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .dosage-type:hover::before {
+        left: 100%;
+      }
+
+      .dosage-type:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+      }
+
+      .dosage-type.selected {
+        border-color: var(--primary);
+        background: rgba(79, 70, 229, 0.05);
+        transform: translateY(-2px);
+      }
+
+      .dosage-icon {
+        font-size: 32px;
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .dosage-label {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+
+      .dosage-type.selected .dosage-label {
+        color: var(--primary);
+      }
+
+      /* Quantity Controls */
+      .quantity-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        padding: 12px;
+      }
+
+      .quantity-btn {
+        width: 48px;
+        height: 48px;
+        border: none;
+        border-radius: 50%;
+        background: var(--primary);
+        color: white;
+        font-size: 20px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .quantity-btn:hover {
+        background: var(--primary-dark);
+        transform: scale(1.05);
+      }
+
+      .quantity-btn:active {
+        transform: scale(0.95);
+      }
+
+      .quantity-btn:disabled {
+        background: var(--text-secondary);
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .quantity-display {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--text);
+        min-width: 60px;
+        text-align: center;
+      }
+
+      /* Time Picker */
+      .time-picker {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        text-align: center;
+        cursor: pointer;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .time-picker:hover {
+        border-color: var(--primary);
+        transform: translateY(-1px);
+      }
+
+      .time-display {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--primary);
+      }
+
+      .time-label {
+        font-size: 14px;
+        color: var(--text-secondary);
+        margin-top: 4px;
+      }
+
+      /* Frequency Options */
+      .frequency-options {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .frequency-option {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px;
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .frequency-option:hover {
+        border-color: var(--primary);
+        transform: translateX(4px);
+      }
+
+      .frequency-option.selected {
+        border-color: var(--primary);
+        background: rgba(79, 70, 229, 0.05);
+      }
+
+      .radio-input {
+        width: 20px;
+        height: 20px;
+        border: 2px solid var(--border);
+        border-radius: 50%;
+        position: relative;
+        transition: var(--transition);
+      }
+
+      .frequency-option.selected .radio-input {
+        border-color: var(--primary);
+      }
+
+      .frequency-option.selected .radio-input::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 10px;
+        height: 10px;
+        background: var(--primary);
+        border-radius: 50%;
+        animation: scaleIn 0.2s ease-out;
+      }
+
+      @keyframes scaleIn {
+        0% {
+          transform: translate(-50%, -50%) scale(0);
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(1);
+        }
+      }
+
+      .frequency-label {
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      /* Save Button */
+      .save-btn {
+        width: 100%;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        color: white;
+        border: none;
+        padding: 18px;
+        border-radius: var(--radius);
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        margin-top: 32px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .save-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .save-btn:hover::before {
+        left: 100%;
+      }
+
+      .save-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+      }
+
+      .save-btn:active {
+        transform: translateY(0);
+      }
+
+      .save-btn:disabled {
+        background: var(--text-secondary);
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .main {
+          padding: 16px;
+        }
+
+        .dosage-types {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .quantity-controls {
+          gap: 12px;
+        }
+
+        .quantity-btn {
+          width: 44px;
+          height: 44px;
+          font-size: 18px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .header {
+          padding: 12px 16px;
+        }
+
+        .main {
+          padding: 12px;
+        }
+
+        .form-group {
+          margin-bottom: 24px;
+        }
+
+        .dosage-types {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 12px;
+        }
+
+        .dosage-type {
+          padding: 16px 12px;
+        }
+
+        .dosage-icon {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <h1 class="header-title" data-translate="add-medicine">Add Medicine</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <form id="medicineForm">
+        <!-- Medicine Name -->
+        <div class="form-group">
+          <label class="form-label" data-translate="medicine-name"
+            >Medicine Name</label
+          >
+          <input
+            type="text"
+            class="form-input"
+            id="medicineName"
+            placeholder="Enter medicine name"
+            data-translate-placeholder="enter-medicine-name"
+          />
+          <div class="error-message" id="nameError"></div>
+        </div>
+
+        <!-- Dosage Type -->
+        <div class="form-group">
+          <label class="form-label" data-translate="dosage-type"
+            >Dosage Type</label
+          >
+          <div class="dosage-types">
+            <div
+              class="dosage-type"
+              data-type="tablet"
+              onclick="selectDosageType('tablet')"
+            >
+              <span class="dosage-icon">💊</span>
+              <span class="dosage-label" data-translate="tablet">Tablet</span>
+            </div>
+            <div
+              class="dosage-type"
+              data-type="syrup"
+              onclick="selectDosageType('syrup')"
+            >
+              <span class="dosage-icon">🥤</span>
+              <span class="dosage-label" data-translate="syrup">Syrup</span>
+            </div>
+            <div
+              class="dosage-type"
+              data-type="injection"
+              onclick="selectDosageType('injection')"
+            >
+              <span class="dosage-icon">💉</span>
+              <span class="dosage-label" data-translate="injection"
+                >Injection</span
+              >
+            </div>
+            <div
+              class="dosage-type"
+              data-type="capsule"
+              onclick="selectDosageType('capsule')"
+            >
+              <span class="dosage-icon">💊</span>
+              <span class="dosage-label" data-translate="capsule">Capsule</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quantity -->
+        <div class="form-group">
+          <label class="form-label" data-translate="quantity">Quantity</label>
+          <div class="quantity-controls">
+            <button
+              type="button"
+              class="quantity-btn"
+              onclick="changeQuantity(-1)"
+            >
+              −
+            </button>
+            <span class="quantity-display" id="quantityDisplay">1</span>
+            <button
+              type="button"
+              class="quantity-btn"
+              onclick="changeQuantity(1)"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <!-- Time -->
+        <div class="form-group">
+          <label class="form-label" data-translate="time">Time</label>
+          <div class="time-picker" onclick="changeTime()">
+            <div class="time-display" id="timeDisplay">08:00 AM</div>
+            <div class="time-label" data-translate="tap-to-change">
+              Tap to change
+            </div>
+          </div>
+        </div>
+
+        <!-- Frequency -->
+        <div class="form-group">
+          <label class="form-label" data-translate="frequency">Frequency</label>
+          <div class="frequency-options">
+            <div
+              class="frequency-option selected"
+              data-frequency="daily"
+              onclick="selectFrequency('daily')"
+            >
+              <div class="radio-input"></div>
+              <span class="frequency-label" data-translate="daily">Daily</span>
+            </div>
+            <div
+              class="frequency-option"
+              data-frequency="specific"
+              onclick="selectFrequency('specific')"
+            >
+              <div class="radio-input"></div>
+              <span class="frequency-label" data-translate="specific-days"
+                >Specific Days</span
+              >
+            </div>
+            <div
+              class="frequency-option"
+              data-frequency="as-needed"
+              onclick="selectFrequency('as-needed')"
+            >
+              <div class="radio-input"></div>
+              <span class="frequency-label" data-translate="as-needed"
+                >As Needed</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Save Button -->
+        <button type="submit" class="save-btn" data-translate="save-medicine">
+          Save Medicine
+        </button>
+      </form>
+    </main>
+
+    <script>
+      // Multi-language support
+      const translations = {
+        en: {
+          "add-medicine": "Add Medicine",
+          "medicine-name": "Medicine Name",
+          "enter-medicine-name": "Enter medicine name",
+          "dosage-type": "Dosage Type",
+          tablet: "Tablet",
+          syrup: "Syrup",
+          injection: "Injection",
+          capsule: "Capsule",
+          quantity: "Quantity",
+          time: "Time",
+          "tap-to-change": "Tap to change",
+          frequency: "Frequency",
+          daily: "Daily",
+          "specific-days": "Specific Days",
+          "as-needed": "As Needed",
+          "save-medicine": "Save Medicine",
+        },
+        es: {
+          "add-medicine": "Agregar Medicina",
+          "medicine-name": "Nombre de la Medicina",
+          "enter-medicine-name": "Ingrese el nombre de la medicina",
+          "dosage-type": "Tipo de Dosis",
+          tablet: "Tableta",
+          syrup: "Jarabe",
+          injection: "Inyección",
+          capsule: "Cápsula",
+          quantity: "Cantidad",
+          time: "Hora",
+          "tap-to-change": "Toque para cambiar",
+          frequency: "Frecuencia",
+          daily: "Diario",
+          "specific-days": "Días Específicos",
+          "as-needed": "Según sea necesario",
+          "save-medicine": "Guardar Medicina",
+        },
+        fr: {
+          "add-medicine": "Ajouter un Médicament",
+          "medicine-name": "Nom du Médicament",
+          "enter-medicine-name": "Entrez le nom du médicament",
+          "dosage-type": "Type de Dosage",
+          tablet: "Comprimé",
+          syrup: "Sirop",
+          injection: "Injection",
+          capsule: "Gélule",
+          quantity: "Quantité",
+          time: "Heure",
+          "tap-to-change": "Appuyez pour changer",
+          frequency: "Fréquence",
+          daily: "Quotidien",
+          "specific-days": "Jours Spécifiques",
+          "as-needed": "Au besoin",
+          "save-medicine": "Enregistrer le Médicament",
+        },
+        de: {
+          "add-medicine": "Medikament Hinzufügen",
+          "medicine-name": "Name des Medikaments",
+          "enter-medicine-name": "Medikamentennamen eingeben",
+          "dosage-type": "Dosierungstyp",
+          tablet: "Tablette",
+          syrup: "Sirup",
+          injection: "Injektion",
+          capsule: "Kapsel",
+          quantity: "Menge",
+          time: "Zeit",
+          "tap-to-change": "Zum Ändern tippen",
+          frequency: "Häufigkeit",
+          daily: "Täglich",
+          "specific-days": "Bestimmte Tage",
+          "as-needed": "Bei Bedarf",
+          "save-medicine": "Medikament Speichern",
+        },
+        hi: {
+          "add-medicine": "दवा जोड़ें",
+          "medicine-name": "दवा का नाम",
+          "enter-medicine-name": "दवा का नाम दर्ज करें",
+          "dosage-type": "खुराक प्रकार",
+          tablet: "गोली",
+          syrup: "सिरप",
+          injection: "इंजेक्शन",
+          capsule: "कैप्सूल",
+          quantity: "मात्रा",
+          time: "समय",
+          "tap-to-change": "बदलने के लिए टैप करें",
+          frequency: "आवृत्ति",
+          daily: "दैनिक",
+          "specific-days": "विशिष्ट दिन",
+          "as-needed": "आवश्यकतानुसार",
+          "save-medicine": "दवा सेव करें",
+        },
+        zh: {
+          "add-medicine": "添加药物",
+          "medicine-name": "药物名称",
+          "enter-medicine-name": "输入药物名称",
+          "dosage-type": "剂型类型",
+          tablet: "片剂",
+          syrup: "糖浆",
+          injection: "注射液",
+          capsule: "胶囊",
+          quantity: "数量",
+          time: "时间",
+          "tap-to-change": "点击更改",
+          frequency: "频率",
+          daily: "每天",
+          "specific-days": "特定日期",
+          "as-needed": "按需服用",
+          "save-medicine": "保存药物",
+        },
+      };
+
+      let currentLanguage = "en";
+      let currentQuantity = 1;
+      let selectedDosageType = "";
+      let selectedFrequency = "daily";
+      let currentTime = "08:00 AM";
+
+      const times = [
+        "06:00 AM",
+        "08:00 AM",
+        "10:00 AM",
+        "12:00 PM",
+        "02:00 PM",
+        "04:00 PM",
+        "06:00 PM",
+        "08:00 PM",
+        "10:00 PM",
+      ];
+      let currentTimeIndex = 1;
+
+      function updateLanguage() {
+        const elements = document.querySelectorAll("[data-translate]");
+        elements.forEach((element) => {
+          const key = element.getAttribute("data-translate");
+          if (
+            translations[currentLanguage] &&
+            translations[currentLanguage][key]
+          ) {
+            element.textContent = translations[currentLanguage][key];
+          }
+        });
+
+        // Update placeholder
+        const nameInput = document.getElementById("medicineName");
+        const placeholderKey = nameInput.getAttribute(
+          "data-translate-placeholder"
+        );
+        if (
+          translations[currentLanguage] &&
+          translations[currentLanguage][placeholderKey]
+        ) {
+          nameInput.placeholder = translations[currentLanguage][placeholderKey];
+        }
+      }
+
+      function selectDosageType(type) {
+        // Remove selection from all types
+        document.querySelectorAll(".dosage-type").forEach((el) => {
+          el.classList.remove("selected");
+        });
+
+        // Add selection to clicked type
+        document
+          .querySelector(`[data-type="${type}"]`)
+          .classList.add("selected");
+        selectedDosageType = type;
+
+        // Add animation
+        const selected = document.querySelector(`[data-type="${type}"]`);
+        selected.style.transform = "scale(0.95)";
+        setTimeout(() => {
+          selected.style.transform = "";
+        }, 150);
+      }
+
+      function changeQuantity(delta) {
+        const newQuantity = currentQuantity + delta;
+        if (newQuantity >= 1 && newQuantity <= 10) {
+          currentQuantity = newQuantity;
+          document.getElementById("quantityDisplay").textContent =
+            currentQuantity;
+
+          // Add animation
+          const display = document.getElementById("quantityDisplay");
+          display.style.transform = "scale(1.1)";
+          setTimeout(() => {
+            display.style.transform = "scale(1)";
+          }, 150);
+        }
+      }
+
+      function changeTime() {
+        currentTimeIndex = (currentTimeIndex + 1) % times.length;
+        currentTime = times[currentTimeIndex];
+        document.getElementById("timeDisplay").textContent = currentTime;
+
+        // Add animation
+        const display = document.getElementById("timeDisplay");
+        display.style.transform = "scale(1.1)";
+        display.style.color = "var(--primary-light)";
+        setTimeout(() => {
+          display.style.transform = "scale(1)";
+          display.style.color = "var(--primary)";
+        }, 150);
+      }
+
+      function selectFrequency(frequency) {
+        // Remove selection from all options
+        document.querySelectorAll(".frequency-option").forEach((el) => {
+          el.classList.remove("selected");
+        });
+
+        // Add selection to clicked option
+        document
+          .querySelector(`[data-frequency="${frequency}"]`)
+          .classList.add("selected");
+        selectedFrequency = frequency;
+      }
+
+      function validateForm() {
+        const nameInput = document.getElementById("medicineName");
+        const nameError = document.getElementById("nameError");
+
+        let isValid = true;
+
+        // Validate name
+        if (!nameInput.value.trim()) {
+          nameInput.classList.add("error");
+          nameError.textContent = "Medicine name is required";
+          nameError.classList.add("show");
+          isValid = false;
+        } else {
+          nameInput.classList.remove("error");
+          nameError.classList.remove("show");
+        }
+
+        // Validate dosage type
+        if (!selectedDosageType) {
+          showToast("Please select a dosage type", "warning");
+          isValid = false;
+        }
+
+        return isValid;
+      }
+
+      function showToast(message, type = "success") {
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.textContent = message;
+
+        const colors = {
+          success: "#10B981",
+          warning: "#F59E0B",
+          error: "#EF4444",
+          info: "#4F46E5",
+        };
+
+        toast.style.cssText = `
+                position: fixed;
+                top: 24px;
+                right: 24px;
+                background: ${colors[type] || colors.success};
+                color: white;
+                padding: 16px 24px;
+                border-radius: 12px;
+                font-weight: 500;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+                z-index: 1000;
+                transform: translateX(100%);
+                transition: transform 300ms ease-out;
+            `;
+
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.transform = "translateX(0)";
+        }, 100);
+
+        setTimeout(() => {
+          toast.style.transform = "translateX(100%)";
+          setTimeout(() => {
+            if (document.body.contains(toast)) {
+              document.body.removeChild(toast);
+            }
+          }, 300);
+        }, 3000);
+      }
+
+      function goBack() {
+        window.location.href = "dashboard.html";
+      }
+
+      // Form submission
+      document
+        .getElementById("medicineForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          if (validateForm()) {
+            const saveBtn = document.querySelector(".save-btn");
+            saveBtn.style.transform = "scale(0.98)";
+            saveBtn.textContent = "Saving...";
+
+            setTimeout(() => {
+              showToast("Medicine added successfully! 💊", "success");
+              setTimeout(() => {
+                window.location.href = "dashboard.html";
+              }, 1500);
+            }, 800);
+          }
+        });
+
+      // Input validation on input
+      document
+        .getElementById("medicineName")
+        .addEventListener("input", function () {
+          if (this.value.trim()) {
+            this.classList.remove("error");
+            document.getElementById("nameError").classList.remove("show");
+          }
+        });
+
+      // Dark mode check
+      function checkDarkMode() {
+        const isDark = localStorage.getItem("medicare-dark-mode") === "true";
+        if (isDark) {
+          document.body.classList.add("dark");
+        }
+      }
+
+      // Load language preference
+      function loadLanguagePreference() {
+        const savedLanguage = localStorage.getItem("medicare-language");
+        if (savedLanguage && translations[savedLanguage]) {
+          currentLanguage = savedLanguage;
+          updateLanguage();
+        }
+      }
+
+      // Initialize
+      window.addEventListener("load", function () {
+        checkDarkMode();
+        loadLanguagePreference();
+      });
+    </script>
+  </body>
+</html>

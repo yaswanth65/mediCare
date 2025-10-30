@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings - MediCare</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #4f46e5;
+        --primary-light: #6366f1;
+        --primary-dark: #3730a3;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --background: #f9fafb;
+        --surface: #ffffff;
+        --text: #111827;
+        --text-secondary: #6b7280;
+        --border: #e5e7eb;
+        --radius: 12px;
+        --radius-lg: 16px;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+        --transition: all 200ms ease-out;
+        --transition-slow: all 400ms ease-out;
+      }
+
+      .dark {
+        --background: #111827;
+        --surface: #1f2937;
+        --text: #f9fafb;
+        --text-secondary: #9ca3af;
+        --border: #374151;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--background);
+        color: var(--text);
+        min-height: 100vh;
+        transition: var(--transition-slow);
+      }
+
+      /* Header */
+      .header {
+        background: var(--surface);
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        animation: slideDown 0.5s ease-out;
+      }
+
+      @keyframes slideDown {
+        0% {
+          transform: translateY(-100%);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      .back-btn {
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--text);
+        padding: 8px;
+        border-radius: 8px;
+        transition: var(--transition);
+      }
+
+      .back-btn:hover {
+        background: var(--background);
+      }
+
+      .header-title {
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      /* Main Content */
+      .main {
+        padding: 24px;
+        max-width: 600px;
+        margin: 0 auto;
+        animation: fadeInUp 0.6s ease-out 0.2s both;
+      }
+
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Section */
+      .section {
+        margin-bottom: 32px;
+        animation: slideInLeft 0.6s ease-out;
+      }
+
+      .section:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .section:nth-child(2) {
+        animation-delay: 0.3s;
+      }
+      .section:nth-child(3) {
+        animation-delay: 0.5s;
+      }
+
+      @keyframes slideInLeft {
+        0% {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .section-title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: var(--text);
+      }
+
+      .section-content {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      /* Setting Item */
+      .setting-item {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        padding: 20px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .setting-item::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(79, 70, 229, 0.05),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .setting-item:hover::before {
+        left: 100%;
+      }
+
+      .setting-item:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .setting-content {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .setting-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--radius);
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        color: white;
+        flex-shrink: 0;
+      }
+
+      .setting-info {
+        flex: 1;
+      }
+
+      .setting-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .setting-subtitle {
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+
+      .setting-action {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* Toggle Switch */
+      .toggle-switch {
+        position: relative;
+        width: 56px;
+        height: 32px;
+        background: var(--border);
+        border-radius: 16px;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .toggle-switch.active {
+        background: var(--primary);
+      }
+
+      .toggle-slider {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: 24px;
+        height: 24px;
+        background: white;
+        border-radius: 50%;
+        transition: var(--transition);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .toggle-switch.active .toggle-slider {
+        transform: translateX(24px);
+      }
+
+      /* Arrow Icon */
+      .arrow-icon {
+        color: var(--text-secondary);
+        font-size: 18px;
+        transition: var(--transition);
+      }
+
+      .setting-item:hover .arrow-icon {
+        color: var(--primary);
+        transform: translateX(4px);
+      }
+
+      /* Profile Card */
+      .profile-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .profile-avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        color: white;
+      }
+
+      .profile-info {
+        flex: 1;
+      }
+
+      .profile-name {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .profile-email {
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+
+      /* Language Modal */
+      .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+      }
+
+      .modal.show {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal-content {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        padding: 32px;
+        max-width: 400px;
+        width: 90%;
+        max-height: 80vh;
+        overflow-y: auto;
+        transform: scale(0.9);
+        transition: var(--transition);
+      }
+
+      .modal.show .modal-content {
+        transform: scale(1);
+      }
+
+      .modal-header {
+        text-align: center;
+        margin-bottom: 24px;
+      }
+
+      .modal-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .modal-subtitle {
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+
+      .language-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .language-option {
+        padding: 16px;
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .language-option:hover {
+        border-color: var(--primary);
+        background: rgba(79, 70, 229, 0.05);
+      }
+
+      .language-option.selected {
+        border-color: var(--primary);
+        background: rgba(79, 70, 229, 0.1);
+      }
+
+      .language-flag {
+        font-size: 24px;
+      }
+
+      .language-info {
+        flex: 1;
+      }
+
+      .language-name {
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+
+      .language-native {
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+
+      .language-check {
+        width: 20px;
+        height: 20px;
+        border: 2px solid var(--border);
+        border-radius: 50%;
+        position: relative;
+        transition: var(--transition);
+      }
+
+      .language-option.selected .language-check {
+        border-color: var(--primary);
+        background: var(--primary);
+      }
+
+      .language-option.selected .language-check::after {
+        content: "✓";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .modal-btn {
+        flex: 1;
+        padding: 12px 24px;
+        border: none;
+        border-radius: var(--radius);
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .modal-btn.primary {
+        background: var(--primary);
+        color: white;
+      }
+
+      .modal-btn.secondary {
+        background: var(--border);
+        color: var(--text);
+      }
+
+      .modal-btn:hover {
+        transform: translateY(-1px);
+      }
+
+      /* Version Info */
+      .version-info {
+        font-size: 14px;
+        color: var(--text-secondary);
+        text-align: right;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .main {
+          padding: 16px;
+        }
+
+        .setting-item {
+          padding: 16px;
+        }
+
+        .setting-icon {
+          width: 40px;
+          height: 40px;
+          font-size: 18px;
+        }
+
+        .profile-avatar {
+          width: 56px;
+          height: 56px;
+          font-size: 28px;
+        }
+
+        .modal-content {
+          padding: 24px 16px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .header {
+          padding: 12px 16px;
+        }
+
+        .main {
+          padding: 12px;
+        }
+
+        .setting-content {
+          gap: 12px;
+        }
+
+        .setting-icon {
+          width: 36px;
+          height: 36px;
+          font-size: 16px;
+        }
+
+        .modal-actions {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <h1 class="header-title" data-translate="settings">Settings</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Profile Section -->
+      <section class="section">
+        <h2 class="section-title" data-translate="profile">Profile</h2>
+        <div class="section-content">
+          <div class="setting-item" onclick="editProfile()">
+            <div class="setting-content">
+              <div class="profile-card">
+                <div class="profile-avatar">👤</div>
+                <div class="profile-info">
+                  <div class="profile-name" data-translate="user-name">
+                    John Doe
+                  </div>
+                  <div class="profile-email">john.doe@example.com</div>
+                </div>
+              </div>
+              <div class="setting-action">
+                <div class="arrow-icon">→</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Preferences Section -->
+      <section class="section">
+        <h2 class="section-title" data-translate="preferences">Preferences</h2>
+        <div class="section-content">
+          <div class="setting-item">
+            <div class="setting-content">
+              <div class="setting-icon">🔔</div>
+              <div class="setting-info">
+                <div class="setting-title" data-translate="notifications">
+                  Notifications
+                </div>
+                <div
+                  class="setting-subtitle"
+                  data-translate="notifications-desc"
+                >
+                  Receive medicine reminders
+                </div>
+              </div>
+              <div class="setting-action">
+                <div
+                  class="toggle-switch active"
+                  onclick="toggleNotifications(this)"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-content">
+              <div class="setting-icon">🔊</div>
+              <div class="setting-info">
+                <div class="setting-title" data-translate="sound">Sound</div>
+                <div class="setting-subtitle" data-translate="sound-desc">
+                  Play sound with notifications
+                </div>
+              </div>
+              <div class="setting-action">
+                <div class="toggle-switch active" onclick="toggleSound(this)">
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-item">
+            <div class="setting-content">
+              <div class="setting-icon">🌙</div>
+              <div class="setting-info">
+                <div class="setting-title" data-translate="dark-mode">
+                  Dark Mode
+                </div>
+                <div class="setting-subtitle" data-translate="dark-mode-desc">
+                  Switch to dark theme
+                </div>
+              </div>
+              <div class="setting-action">
+                <div
+                  class="toggle-switch"
+                  id="darkModeToggle"
+                  onclick="toggleDarkMode(this)"
+                >
+                  <div class="toggle-slider"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-item" onclick="showLanguageModal()">
+            <div class="setting-content">
+              <div class="setting-icon">🌐</div>
+              <div class="setting-info">
+                <div class="setting-title" data-translate="language">
+                  Language
+                </div>
+                <div class="setting-subtitle" id="currentLanguageDisplay">
+                  English
+                </div>
+              </div>
+              <div class="setting-action">
+                <div class="arrow-icon">→</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section class="section">
+        <h2 class="section-title" data-translate="about">About</h2>
+        <div class="section-content">
+          <div class="setting-item">
+            <div class="setting-content">
+              <div class="setting-icon">ℹ️</div>
+              <div class="setting-info">
+                <div class="setting-title" data-translate="app-version">
+                  App Version
+                </div>
+                <div class="setting-subtitle">1.0.0</div>
+              </div>
+              <div class="setting-action">
+                <div class="version-info">Build 2025.10.30</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-item" onclick="showLogoutConfirm()">
+            <div class="setting-content">
+              <div
+                class="setting-icon"
+                style="
+                  background: linear-gradient(135deg, var(--danger), #dc2626);
+                "
+              >
+                🚪
+              </div>
+              <div class="setting-info">
+                <div class="setting-title" data-translate="logout">Logout</div>
+                <div class="setting-subtitle" data-translate="logout-desc">
+                  Sign out of your account
+                </div>
+              </div>
+              <div class="setting-action">
+                <div class="arrow-icon">→</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Language Selection Modal -->
+    <div class="modal" id="languageModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title" data-translate="select-language">
+            Select Language
+          </h3>
+          <p class="modal-subtitle" data-translate="choose-language">
+            Choose your preferred language
+          </p>
+        </div>
+
+        <div class="language-list">
+          <div
+            class="language-option selected"
+            data-lang="en"
+            onclick="selectLanguage('en')"
+          >
+            <div class="language-flag">🇺🇸</div>
+            <div class="language-info">
+              <div class="language-name">English</div>
+              <div class="language-native">English</div>
+            </div>
+            <div class="language-check"></div>
+          </div>
+
+          <div
+            class="language-option"
+            data-lang="es"
+            onclick="selectLanguage('es')"
+          >
+            <div class="language-flag">🇪🇸</div>
+            <div class="language-info">
+              <div class="language-name">Spanish</div>
+              <div class="language-native">Español</div>
+            </div>
+            <div class="language-check"></div>
+          </div>
+
+          <div
+            class="language-option"
+            data-lang="fr"
+            onclick="selectLanguage('fr')"
+          >
+            <div class="language-flag">🇫🇷</div>
+            <div class="language-info">
+              <div class="language-name">French</div>
+              <div class="language-native">Français</div>
+            </div>
+            <div class="language-check"></div>
+          </div>
+
+          <div
+            class="language-option"
+            data-lang="de"
+            onclick="selectLanguage('de')"
+          >
+            <div class="language-flag">🇩🇪</div>
+            <div class="language-info">
+              <div class="language-name">German</div>
+              <div class="language-native">Deutsch</div>
+            </div>
+            <div class="language-check"></div>
+          </div>
+
+          <div
+            class="language-option"
+            data-lang="hi"
+            onclick="selectLanguage('hi')"
+          >
+            <div class="language-flag">🇮🇳</div>
+            <div class="language-info">
+              <div class="language-name">Hindi</div>
+              <div class="language-native">हिंदी</div>
+            </div>
+            <div class="language-check"></div>
+          </div>
+
+          <div
+            class="language-option"
+            data-lang="zh"
+            onclick="selectLanguage('zh')"
+          >
+            <div class="language-flag">🇨🇳</div>
+            <div class="language-info">
+              <div class="language-name">Chinese</div>
+              <div class="language-native">中文</div>
+            </div>
+            <div class="language-check"></div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button
+            class="modal-btn secondary"
+            onclick="closeLanguageModal()"
+            data-translate="cancel"
+          >
+            Cancel
+          </button>
+          <button
+            class="modal-btn primary"
+            onclick="applyLanguage()"
+            data-translate="apply"
+          >
+            Apply
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Multi-language support
+      const translations = {
+        en: {
+          settings: "Settings",
+          profile: "Profile",
+          "user-name": "John Doe",
+          preferences: "Preferences",
+          notifications: "Notifications",
+          "notifications-desc": "Receive medicine reminders",
+          sound: "Sound",
+          "sound-desc": "Play sound with notifications",
+          "dark-mode": "Dark Mode",
+          "dark-mode-desc": "Switch to dark theme",
+          language: "Language",
+          about: "About",
+          "app-version": "App Version",
+          logout: "Logout",
+          "logout-desc": "Sign out of your account",
+          "select-language": "Select Language",
+          "choose-language": "Choose your preferred language",
+          cancel: "Cancel",
+          apply: "Apply",
+        },
+        es: {
+          settings: "Configuración",
+          profile: "Perfil",
+          "user-name": "Juan Pérez",
+          preferences: "Preferencias",
+          notifications: "Notificaciones",
+          "notifications-desc": "Recibir recordatorios de medicinas",
+          sound: "Sonido",
+          "sound-desc": "Reproducir sonido con notificaciones",
+          "dark-mode": "Modo Oscuro",
+          "dark-mode-desc": "Cambiar a tema oscuro",
+          language: "Idioma",
+          about: "Acerca de",
+          "app-version": "Versión de la App",
+          logout: "Cerrar Sesión",
+          "logout-desc": "Cerrar sesión de tu cuenta",
+          "select-language": "Seleccionar Idioma",
+          "choose-language": "Elige tu idioma preferido",
+          cancel: "Cancelar",
+          apply: "Aplicar",
+        },
+        fr: {
+          settings: "Paramètres",
+          profile: "Profil",
+          "user-name": "Jean Dupont",
+          preferences: "Préférences",
+          notifications: "Notifications",
+          "notifications-desc": "Recevoir des rappels de médicaments",
+          sound: "Son",
+          "sound-desc": "Jouer du son avec les notifications",
+          "dark-mode": "Mode Sombre",
+          "dark-mode-desc": "Basculer vers le thème sombre",
+          language: "Langue",
+          about: "À propos",
+          "app-version": "Version de l'App",
+          logout: "Déconnexion",
+          "logout-desc": "Se déconnecter de votre compte",
+          "select-language": "Sélectionner la Langue",
+          "choose-language": "Choisissez votre langue préférée",
+          cancel: "Annuler",
+          apply: "Appliquer",
+        },
+        de: {
+          settings: "Einstellungen",
+          profile: "Profil",
+          "user-name": "Max Mustermann",
+          preferences: "Präferenzen",
+          notifications: "Benachrichtigungen",
+          "notifications-desc": "Medikamentenerinnerungen erhalten",
+          sound: "Ton",
+          "sound-desc": "Ton mit Benachrichtigungen abspielen",
+          "dark-mode": "Dunkler Modus",
+          "dark-mode-desc": "Zu dunklem Thema wechseln",
+          language: "Sprache",
+          about: "Über",
+          "app-version": "App-Version",
+          logout: "Abmelden",
+          "logout-desc": "Von Ihrem Konto abmelden",
+          "select-language": "Sprache Auswählen",
+          "choose-language": "Wählen Sie Ihre bevorzugte Sprache",
+          cancel: "Abbrechen",
+          apply: "Anwenden",
+        },
+        hi: {
+          settings: "सेटिंग्स",
+          profile: "प्रोफ़ाइल",
+          "user-name": "राम शर्मा",
+          preferences: "प्राथमिकताएं",
+          notifications: "सूचनाएं",
+          "notifications-desc": "दवा रिमाइंडर प्राप्त करें",
+          sound: "ध्वनि",
+          "sound-desc": "सूचनाओं के साथ ध्वनि बजाएं",
+          "dark-mode": "डार्क मोड",
+          "dark-mode-desc": "डार्क थीम पर स्विच करें",
+          language: "भाषा",
+          about: "बारे में",
+          "app-version": "ऐप संस्करण",
+          logout: "लॉगआउट",
+          "logout-desc": "अपने खाते से साइन आउट करें",
+          "select-language": "भाषा चुनें",
+          "choose-language": "अपनी पसंदीदा भाषा चुनें",
+          cancel: "रद्द करें",
+          apply: "लागू करें",
+        },
+        zh: {
+          settings: "设置",
+          profile: "个人资料",
+          "user-name": "张三",
+          preferences: "偏好设置",
+          notifications: "通知",
+          "notifications-desc": "接收用药提醒",
+          sound: "声音",
+          "sound-desc": "通知时播放声音",
+          "dark-mode": "深色模式",
+          "dark-mode-desc": "切换到深色主题",
+          language: "语言",
+          about: "关于",
+          "app-version": "应用版本",
+          logout: "注销",
+          "logout-desc": "退出您的账户",
+          "select-language": "选择语言",
+          "choose-language": "选择您的首选语言",
+          cancel: "取消",
+          apply: "应用",
+        },
+      };
+
+      let currentLanguage = "en";
+      let selectedLanguage = "en";
+
+      const languageNames = {
+        en: "English",
+        es: "Español",
+        fr: "Français",
+        de: "Deutsch",
+        hi: "हिंदी",
+        zh: "中文",
+      };
+
+      function updateLanguage() {
+        const elements = document.querySelectorAll("[data-translate]");
+        elements.forEach((element) => {
+          const key = element.getAttribute("data-translate");
+          if (
+            translations[currentLanguage] &&
+            translations[currentLanguage][key]
+          ) {
+            element.textContent = translations[currentLanguage][key];
+          }
+        });
+
+        // Update current language display
+        document.getElementById("currentLanguageDisplay").textContent =
+          languageNames[currentLanguage];
+      }
+
+      function toggleNotifications(toggle) {
+        toggle.classList.toggle("active");
+        const isActive = toggle.classList.contains("active");
+        showToast(
+          isActive ? "Notifications enabled" : "Notifications disabled",
+          "info"
+        );
+      }
+
+      function toggleSound(toggle) {
+        toggle.classList.toggle("active");
+        const isActive = toggle.classList.contains("active");
+        showToast(isActive ? "Sound enabled" : "Sound disabled", "info");
+      }
+
+      function toggleDarkMode(toggle) {
+        toggle.classList.toggle("active");
+        document.body.classList.toggle("dark");
+
+        const isDark = document.body.classList.contains("dark");
+        localStorage.setItem("medicare-dark-mode", isDark);
+
+        showToast(isDark ? "Dark mode enabled" : "Light mode enabled", "info");
+      }
+
+      function showLanguageModal() {
+        const modal = document.getElementById("languageModal");
+        modal.classList.add("show");
+        selectedLanguage = currentLanguage;
+        updateLanguageSelection();
+      }
+
+      function closeLanguageModal() {
+        const modal = document.getElementById("languageModal");
+        modal.classList.remove("show");
+      }
+
+      function selectLanguage(lang) {
+        selectedLanguage = lang;
+        updateLanguageSelection();
+      }
+
+      function updateLanguageSelection() {
+        document.querySelectorAll(".language-option").forEach((option) => {
+          option.classList.remove("selected");
+          if (option.getAttribute("data-lang") === selectedLanguage) {
+            option.classList.add("selected");
+          }
+        });
+      }
+
+      function applyLanguage() {
+        currentLanguage = selectedLanguage;
+        localStorage.setItem("medicare-language", currentLanguage);
+        updateLanguage();
+        closeLanguageModal();
+        showToast("Language changed successfully", "success");
+      }
+
+      function editProfile() {
+        showToast("Profile editing coming soon!", "info");
+      }
+
+      function showLogoutConfirm() {
+        if (confirm("Are you sure you want to logout?")) {
+          showToast("Logging out...", "info");
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 1500);
+        }
+      }
+
+      function goBack() {
+        window.location.href = "dashboard.html";
+      }
+
+      function showToast(message, type = "success") {
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.textContent = message;
+
+        const colors = {
+          success: "#10B981",
+          warning: "#F59E0B",
+          error: "#EF4444",
+          info: "#4F46E5",
+        };
+
+        toast.style.cssText = `
+                position: fixed;
+                top: 24px;
+                right: 24px;
+                background: ${colors[type] || colors.success};
+                color: white;
+                padding: 16px 24px;
+                border-radius: 12px;
+                font-weight: 500;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+                z-index: 1000;
+                transform: translateX(100%);
+                transition: transform 300ms ease-out;
+            `;
+
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.transform = "translateX(0)";
+        }, 100);
+
+        setTimeout(() => {
+          toast.style.transform = "translateX(100%)";
+          setTimeout(() => {
+            if (document.body.contains(toast)) {
+              document.body.removeChild(toast);
+            }
+          }, 300);
+        }, 3000);
+      }
+
+      // Close modal when clicking outside
+      document.addEventListener("click", function (event) {
+        const modal = document.getElementById("languageModal");
+        const modalContent = document.querySelector(".modal-content");
+
+        if (event.target === modal) {
+          closeLanguageModal();
+        }
+      });
+
+      // Load preferences
+      function loadPreferences() {
+        // Load dark mode
+        const isDark = localStorage.getItem("medicare-dark-mode") === "true";
+        if (isDark) {
+          document.body.classList.add("dark");
+          document.getElementById("darkModeToggle").classList.add("active");
+        }
+
+        // Load language
+        const savedLanguage = localStorage.getItem("medicare-language");
+        if (savedLanguage && translations[savedLanguage]) {
+          currentLanguage = savedLanguage;
+          updateLanguage();
+        }
+      }
+
+      // Initialize
+      window.addEventListener("load", function () {
+        loadPreferences();
+      });
+    </script>
+  </body>
+</html>

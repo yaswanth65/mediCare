@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediCare - Never Miss Your Medicine Again</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #4f46e5;
+        --primary-light: #6366f1;
+        --primary-dark: #3730a3;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --background: #f9fafb;
+        --surface: #ffffff;
+        --text: #111827;
+        --text-secondary: #6b7280;
+        --border: #e5e7eb;
+        --radius: 12px;
+        --radius-lg: 16px;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+        --transition: all 200ms ease-out;
+        --transition-slow: all 400ms ease-out;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Floating Pills Animation */
+      .floating-pills {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .pill {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50px;
+        animation: float 15s infinite linear;
+      }
+
+      .pill:nth-child(1) {
+        width: 60px;
+        height: 20px;
+        left: 10%;
+        animation-delay: 0s;
+        animation-duration: 12s;
+      }
+
+      .pill:nth-child(2) {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        left: 20%;
+        animation-delay: 2s;
+        animation-duration: 16s;
+      }
+
+      .pill:nth-child(3) {
+        width: 50px;
+        height: 18px;
+        left: 80%;
+        animation-delay: 4s;
+        animation-duration: 14s;
+      }
+
+      .pill:nth-child(4) {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        left: 70%;
+        animation-delay: 6s;
+        animation-duration: 18s;
+      }
+
+      .pill:nth-child(5) {
+        width: 45px;
+        height: 16px;
+        left: 50%;
+        animation-delay: 8s;
+        animation-duration: 13s;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* Language Selector */
+      .language-selector {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        z-index: 10;
+      }
+
+      .language-dropdown {
+        position: relative;
+        display: inline-block;
+      }
+
+      .language-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: var(--transition);
+        backdrop-filter: blur(10px);
+      }
+
+      .language-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-1px);
+      }
+
+      .language-options {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: white;
+        border-radius: 8px;
+        box-shadow: var(--shadow-lg);
+        min-width: 120px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: var(--transition);
+      }
+
+      .language-options.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .language-option {
+        padding: 12px 16px;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .language-option:hover {
+        background: var(--background);
+      }
+
+      .language-option:first-child {
+        border-radius: 8px 8px 0 0;
+      }
+
+      .language-option:last-child {
+        border-radius: 0 0 8px 8px;
+      }
+
+      /* Main Container */
+      .container {
+        background: var(--surface);
+        border-radius: 32px;
+        padding: 48px 32px;
+        text-align: center;
+        box-shadow: var(--shadow-lg);
+        max-width: 400px;
+        width: 90%;
+        position: relative;
+        z-index: 5;
+        animation: slideUp 0.8s ease-out;
+      }
+
+      @keyframes slideUp {
+        0% {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 32px;
+        animation: fadeIn 1s ease-out 0.2s both;
+      }
+
+      .logo-icon {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 24px;
+        font-weight: bold;
+      }
+
+      .logo-text {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .hero-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 16px;
+        line-height: 1.2;
+        animation: fadeIn 1s ease-out 0.4s both;
+      }
+
+      .hero-subtitle {
+        font-size: 18px;
+        color: var(--text-secondary);
+        margin-bottom: 48px;
+        line-height: 1.5;
+        animation: fadeIn 1s ease-out 0.6s both;
+      }
+
+      .hero-icon {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 48px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+        color: white;
+        animation: fadeIn 1s ease-out 0.8s both, pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .cta-button {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        color: white;
+        border: none;
+        padding: 18px 48px;
+        border-radius: var(--radius);
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        margin-bottom: 24px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        animation: fadeIn 1s ease-out 1s both;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
+      }
+
+      .cta-button:active {
+        transform: translateY(0);
+      }
+
+      .login-link {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 16px;
+        transition: var(--transition);
+        animation: fadeIn 1s ease-out 1.2s both;
+      }
+
+      .login-link:hover {
+        color: var(--primary);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .container {
+          padding: 32px 24px;
+          border-radius: 24px;
+        }
+
+        .hero-title {
+          font-size: 28px;
+        }
+
+        .hero-subtitle {
+          font-size: 16px;
+        }
+
+        .hero-icon {
+          width: 100px;
+          height: 100px;
+          font-size: 40px;
+          margin-bottom: 32px;
+        }
+
+        .language-selector {
+          top: 16px;
+          right: 16px;
+        }
+      }
+
+      @media (max-width: 320px) {
+        .container {
+          padding: 24px 16px;
+        }
+
+        .hero-title {
+          font-size: 24px;
+        }
+
+        .cta-button {
+          padding: 16px 32px;
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Floating Pills Animation -->
+    <div class="floating-pills">
+      <div class="pill"></div>
+      <div class="pill"></div>
+      <div class="pill"></div>
+      <div class="pill"></div>
+      <div class="pill"></div>
+    </div>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+      <div class="language-dropdown">
+        <button class="language-btn" onclick="toggleLanguageDropdown()">
+          <span id="current-language">🇺🇸 EN</span>
+          <span>▼</span>
+        </button>
+        <div class="language-options" id="languageOptions">
+          <div class="language-option" onclick="changeLanguage('en')">
+            🇺🇸 English
+          </div>
+          <div class="language-option" onclick="changeLanguage('es')">
+            🇪🇸 Español
+          </div>
+          <div class="language-option" onclick="changeLanguage('fr')">
+            🇫🇷 Français
+          </div>
+          <div class="language-option" onclick="changeLanguage('de')">
+            🇩🇪 Deutsch
+          </div>
+          <div class="language-option" onclick="changeLanguage('hi')">
+            🇮🇳 हिंदी
+          </div>
+          <div class="language-option" onclick="changeLanguage('zh')">
+            🇨🇳 中文
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+      <div class="logo">
+        <div class="logo-icon">💊</div>
+        <div class="logo-text" data-translate="app-name">MediCare</div>
+      </div>
+
+      <h1 class="hero-title" data-translate="hero-title">
+        Never Miss Your Medicine Again
+      </h1>
+
+      <p class="hero-subtitle" data-translate="hero-subtitle">
+        Your personal medication reminder that helps you stay healthy and on
+        track with your treatment schedule.
+      </p>
+
+      <div class="hero-icon">🏥</div>
+
+      <button class="cta-button" onclick="navigateToApp()">
+        <span data-translate="get-started">Get Started</span>
+        <span>→</span>
+      </button>
+
+      <a
+        href="#"
+        class="login-link"
+        onclick="showLoginMessage()"
+        data-translate="already-account"
+        >Already have an account? Login</a
+      >
+    </div>
+
+    <script>
+      // Multi-language support
+      const translations = {
+        en: {
+          "app-name": "MediCare",
+          "hero-title": "Never Miss Your Medicine Again",
+          "hero-subtitle":
+            "Your personal medication reminder that helps you stay healthy and on track with your treatment schedule.",
+          "get-started": "Get Started",
+          "already-account": "Already have an account? Login",
+        },
+        es: {
+          "app-name": "MediCare",
+          "hero-title": "Nunca Olvides Tu Medicina",
+          "hero-subtitle":
+            "Tu recordatorio personal de medicamentos que te ayuda a mantenerte saludable y seguir tu horario de tratamiento.",
+          "get-started": "Comenzar",
+          "already-account": "¿Ya tienes una cuenta? Iniciar sesión",
+        },
+        fr: {
+          "app-name": "MediCare",
+          "hero-title": "N'oubliez Plus Jamais Vos Médicaments",
+          "hero-subtitle":
+            "Votre rappel de médicaments personnel qui vous aide à rester en bonne santé et à suivre votre programme de traitement.",
+          "get-started": "Commencer",
+          "already-account": "Vous avez déjà un compte? Se connecter",
+        },
+        de: {
+          "app-name": "MediCare",
+          "hero-title": "Vergessen Sie Nie Wieder Ihre Medizin",
+          "hero-subtitle":
+            "Ihr persönlicher Medikamentenerinnerung, der Ihnen hilft, gesund zu bleiben und Ihren Behandlungsplan einzuhalten.",
+          "get-started": "Loslegen",
+          "already-account": "Haben Sie bereits ein Konto? Anmelden",
+        },
+        hi: {
+          "app-name": "मेडिकेयर",
+          "hero-title": "अपनी दवा कभी न भूलें",
+          "hero-subtitle":
+            "आपका व्यक्तिगत दवा रिमाइंडर जो आपको स्वस्थ रहने और अपने उपचार कार्यक्रम पर ट्रैक रखने में मदद करता है।",
+          "get-started": "शुरू करें",
+          "already-account": "पहले से खाता है? लॉगिन करें",
+        },
+        zh: {
+          "app-name": "医疗保健",
+          "hero-title": "永远不要错过您的药物",
+          "hero-subtitle":
+            "您的个人用药提醒，帮助您保持健康并按照治疗计划进行。",
+          "get-started": "开始使用",
+          "already-account": "已有账户？登录",
+        },
+      };
+
+      let currentLanguage = "en";
+
+      function toggleLanguageDropdown() {
+        const dropdown = document.getElementById("languageOptions");
+        dropdown.classList.toggle("show");
+      }
+
+      function changeLanguage(lang) {
+        currentLanguage = lang;
+        updateLanguage();
+        toggleLanguageDropdown();
+
+        // Update language button
+        const langMap = {
+          en: "🇺🇸 EN",
+          es: "🇪🇸 ES",
+          fr: "🇫🇷 FR",
+          de: "🇩🇪 DE",
+          hi: "🇮🇳 HI",
+          zh: "🇨🇳 ZH",
+        };
+        document.getElementById("current-language").textContent = langMap[lang];
+
+        // Store language preference
+        localStorage.setItem("medicare-language", lang);
+      }
+
+      function updateLanguage() {
+        const elements = document.querySelectorAll("[data-translate]");
+        elements.forEach((element) => {
+          const key = element.getAttribute("data-translate");
+          if (
+            translations[currentLanguage] &&
+            translations[currentLanguage][key]
+          ) {
+            element.textContent = translations[currentLanguage][key];
+          }
+        });
+      }
+
+      function navigateToApp() {
+        // Add button click animation
+        const button = document.querySelector(".cta-button");
+        button.style.transform = "scale(0.98)";
+
+        setTimeout(() => {
+          window.location.href = "dashboard.html";
+        }, 150);
+      }
+
+      function showLoginMessage() {
+        showToast("Login feature coming soon!", "info");
+      }
+
+      function showToast(message, type = "success") {
+        const toast = document.createElement("div");
+        toast.className = `toast toast-${type}`;
+        toast.textContent = message;
+        toast.style.cssText = `
+                position: fixed;
+                top: 24px;
+                right: 24px;
+                background: ${type === "success" ? "#10B981" : "#4F46E5"};
+                color: white;
+                padding: 16px 24px;
+                border-radius: 12px;
+                font-weight: 500;
+                box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+                z-index: 1000;
+                transform: translateX(100%);
+                transition: transform 300ms ease-out;
+            `;
+
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.transform = "translateX(0)";
+        }, 100);
+
+        setTimeout(() => {
+          toast.style.transform = "translateX(100%)";
+          setTimeout(() => {
+            document.body.removeChild(toast);
+          }, 300);
+        }, 3000);
+      }
+
+      // Close language dropdown when clicking outside
+      document.addEventListener("click", function (event) {
+        const dropdown = document.querySelector(".language-dropdown");
+        if (!dropdown.contains(event.target)) {
+          document.getElementById("languageOptions").classList.remove("show");
+        }
+      });
+
+      // Load saved language preference
+      window.addEventListener("load", function () {
+        const savedLanguage = localStorage.getItem("medicare-language");
+        if (savedLanguage && translations[savedLanguage]) {
+          changeLanguage(savedLanguage);
+        }
+      });
+    </script>
+  </body>
+</html>

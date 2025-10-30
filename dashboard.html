@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - MediCare</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #4f46e5;
+        --primary-light: #6366f1;
+        --primary-dark: #3730a3;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --background: #f9fafb;
+        --surface: #ffffff;
+        --text: #111827;
+        --text-secondary: #6b7280;
+        --border: #e5e7eb;
+        --radius: 12px;
+        --radius-lg: 16px;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+        --transition: all 200ms ease-out;
+        --transition-slow: all 400ms ease-out;
+      }
+
+      .dark {
+        --background: #111827;
+        --surface: #1f2937;
+        --text: #f9fafb;
+        --text-secondary: #9ca3af;
+        --border: #374151;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--background);
+        color: var(--text);
+        min-height: 100vh;
+        transition: var(--transition-slow);
+      }
+
+      /* Header */
+      .header {
+        background: var(--surface);
+        padding: 16px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        animation: slideDown 0.5s ease-out;
+      }
+
+      @keyframes slideDown {
+        0% {
+          transform: translateY(-100%);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .menu-btn {
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--text);
+        padding: 8px;
+        border-radius: 8px;
+        transition: var(--transition);
+      }
+
+      .menu-btn:hover {
+        background: var(--background);
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .settings-btn {
+        background: none;
+        border: none;
+        font-size: 20px;
+        cursor: pointer;
+        color: var(--text-secondary);
+        padding: 8px;
+        border-radius: 8px;
+        transition: var(--transition);
+      }
+
+      .settings-btn:hover {
+        background: var(--background);
+        color: var(--text);
+      }
+
+      /* Main Content */
+      .main {
+        padding: 24px;
+        max-width: 800px;
+        margin: 0 auto;
+        animation: fadeInUp 0.6s ease-out 0.2s both;
+      }
+
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Welcome Section */
+      .welcome {
+        margin-bottom: 32px;
+      }
+
+      .welcome-title {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        animation: fadeIn 0.8s ease-out 0.4s both;
+      }
+
+      .welcome-date {
+        font-size: 16px;
+        color: var(--text-secondary);
+        animation: fadeIn 0.8s ease-out 0.6s both;
+      }
+
+      @keyframes fadeIn {
+        0% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      /* Overview Cards */
+      .overview {
+        margin-bottom: 32px;
+      }
+
+      .section-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .overview-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 16px;
+      }
+
+      .overview-card {
+        background: var(--surface);
+        padding: 24px 16px;
+        border-radius: var(--radius-lg);
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        animation: scaleIn 0.5s ease-out;
+      }
+
+      .overview-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .overview-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .overview-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .overview-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+
+      @keyframes scaleIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .overview-number {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 8px;
+      }
+
+      .overview-label {
+        font-size: 14px;
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+
+      /* Schedule Section */
+      .schedule {
+        margin-bottom: 100px;
+      }
+
+      .medicine-card {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        padding: 20px;
+        margin-bottom: 16px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        animation: slideInLeft 0.6s ease-out;
+        cursor: pointer;
+      }
+
+      .medicine-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .medicine-card:nth-child(2) {
+        animation-delay: 0.1s;
+      }
+      .medicine-card:nth-child(3) {
+        animation-delay: 0.2s;
+      }
+      .medicine-card:nth-child(4) {
+        animation-delay: 0.3s;
+      }
+
+      @keyframes slideInLeft {
+        0% {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .medicine-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 12px;
+      }
+
+      .medicine-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--radius);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        flex-shrink: 0;
+      }
+
+      .medicine-icon.taken {
+        background: linear-gradient(135deg, var(--success), #059669);
+      }
+
+      .medicine-icon.next {
+        background: linear-gradient(135deg, var(--warning), #d97706);
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      .medicine-icon.upcoming {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .medicine-info {
+        flex: 1;
+      }
+
+      .medicine-name {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .medicine-dose {
+        font-size: 14px;
+        color: var(--text-secondary);
+        margin-bottom: 8px;
+      }
+
+      .medicine-status {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        transition: var(--transition);
+      }
+
+      .status-taken {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--success);
+      }
+
+      .status-next {
+        background: rgba(245, 158, 11, 0.1);
+        color: var(--warning);
+      }
+
+      .status-upcoming {
+        background: rgba(79, 70, 229, 0.1);
+        color: var(--primary);
+      }
+
+      .take-btn {
+        background: var(--success);
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .take-btn:hover {
+        background: #059669;
+        transform: scale(1.05);
+      }
+
+      .take-btn:active {
+        transform: scale(0.95);
+      }
+
+      .taken-btn {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--success);
+        border: 1px solid var(--success);
+        cursor: default;
+      }
+
+      /* Floating Add Button */
+      .fab {
+        position: fixed;
+        bottom: 88px;
+        right: 24px;
+        width: 56px;
+        height: 56px;
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        border: none;
+        border-radius: 50%;
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+        box-shadow: var(--shadow-lg);
+        transition: var(--transition);
+        z-index: 9;
+        animation: bounceIn 0.8s ease-out 1s both;
+      }
+
+      .fab:hover {
+        transform: scale(1.1);
+        box-shadow: 0 12px 30px rgba(79, 70, 229, 0.4);
+      }
+
+      .fab:active {
+        transform: scale(0.95);
+      }
+
+      @keyframes bounceIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.3);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        70% {
+          transform: scale(0.9);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Bottom Navigation */
+      .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        display: flex;
+        justify-content: space-around;
+        padding: 12px 0;
+        box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+        z-index: 10;
+        animation: slideUp 0.6s ease-out 0.8s both;
+      }
+
+      @keyframes slideUp {
+        0% {
+          transform: translateY(100%);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      .nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: var(--text-secondary);
+        padding: 8px 16px;
+        transition: var(--transition);
+        border-radius: 12px;
+        min-width: 60px;
+      }
+
+      .nav-item:hover {
+        background: rgba(79, 70, 229, 0.1);
+      }
+
+      .nav-item.active {
+        color: var(--primary);
+      }
+
+      .nav-icon {
+        font-size: 20px;
+        margin-bottom: 4px;
+      }
+
+      .nav-label {
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      /* Toast Notification */
+      .toast {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        background: var(--success);
+        color: white;
+        padding: 16px 24px;
+        border-radius: var(--radius);
+        font-weight: 500;
+        box-shadow: var(--shadow-lg);
+        z-index: 1000;
+        transform: translateX(100%);
+        transition: transform 300ms ease-out;
+      }
+
+      .toast.show {
+        transform: translateX(0);
+      }
+
+      /* Quick Actions */
+      .quick-actions {
+        margin-bottom: 32px;
+      }
+
+      .actions-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+      }
+
+      .action-card {
+        background: var(--surface);
+        padding: 20px 16px;
+        border-radius: var(--radius-lg);
+        text-align: center;
+        box-shadow: var(--shadow);
+        cursor: pointer;
+        transition: var(--transition);
+        animation: popIn 0.5s ease-out;
+      }
+
+      .action-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .action-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .action-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .action-card:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes popIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .action-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .action-icon {
+        font-size: 32px;
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .action-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      /* Health Insights */
+      .health-insights {
+        margin-bottom: 32px;
+      }
+
+      .insight-card {
+        background: linear-gradient(
+          135deg,
+          var(--primary),
+          var(--primary-light)
+        );
+        color: white;
+        padding: 24px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        position: relative;
+        overflow: hidden;
+        animation: slideInRight 0.6s ease-out 0.8s both;
+      }
+
+      @keyframes slideInRight {
+        0% {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .insight-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 0%,
+          transparent 70%
+        );
+      }
+
+      .insight-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .insight-icon {
+        font-size: 24px;
+      }
+
+      .insight-title {
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .insight-message {
+        font-size: 15px;
+        line-height: 1.6;
+        opacity: 0.95;
+      }
+
+      /* Streak Counter */
+      .streak-section {
+        margin-bottom: 32px;
+      }
+
+      .streak-card {
+        background: var(--surface);
+        padding: 24px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        text-align: center;
+        animation: bounceIn 0.8s ease-out 1s both;
+      }
+
+      .streak-flame {
+        font-size: 48px;
+        margin-bottom: 16px;
+        display: inline-block;
+        animation: flicker 2s ease-in-out infinite;
+      }
+
+      @keyframes flicker {
+        0%,
+        100% {
+          transform: scale(1);
+          filter: brightness(1);
+        }
+        50% {
+          transform: scale(1.1);
+          filter: brightness(1.2);
+        }
+      }
+
+      .streak-number {
+        font-size: 40px;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--warning), var(--danger));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 8px;
+      }
+
+      .streak-label {
+        font-size: 16px;
+        color: var(--text-secondary);
+        margin-bottom: 16px;
+      }
+
+      .streak-message {
+        font-size: 14px;
+        color: var(--success);
+        font-weight: 600;
+      }
+
+      /* Refills Section */
+      .refills-section {
+        margin-bottom: 32px;
+      }
+
+      .refill-item {
+        background: var(--surface);
+        padding: 16px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        transition: var(--transition);
+        animation: slideInLeft 0.6s ease-out;
+      }
+
+      .refill-item:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+      .refill-item:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+
+      .refill-item:hover {
+        transform: translateX(4px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .refill-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--radius);
+        background: linear-gradient(135deg, var(--warning), #d97706);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: white;
+      }
+
+      .refill-info {
+        flex: 1;
+      }
+
+      .refill-medicine {
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .refill-date {
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+
+      .refill-badge {
+        background: rgba(245, 158, 11, 0.1);
+        color: var(--warning);
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      /* Emergency Contacts */
+      .emergency-section {
+        margin-bottom: 32px;
+      }
+
+      .contact-card {
+        background: var(--surface);
+        padding: 20px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        transition: var(--transition);
+        cursor: pointer;
+        animation: slideInUp 0.6s ease-out 1.2s both;
+      }
+
+      @keyframes slideInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .contact-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .contact-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--danger), #dc2626);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: white;
+      }
+
+      .contact-info {
+        flex: 1;
+      }
+
+      .contact-name {
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .contact-role {
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+
+      .contact-phone {
+        color: var(--primary);
+        font-weight: 600;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .main {
+          padding: 16px;
+        }
+
+        .welcome-title {
+          font-size: 24px;
+        }
+
+        .overview-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .medicine-card {
+          padding: 16px;
+        }
+
+        .fab {
+          bottom: 84px;
+          right: 16px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .header {
+          padding: 12px 16px;
+        }
+
+        .main {
+          padding: 12px;
+        }
+
+        .overview-number {
+          font-size: 24px;
+        }
+
+        .medicine-header {
+          gap: 12px;
+        }
+
+        .medicine-icon {
+          width: 40px;
+          height: 40px;
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <button class="menu-btn">☰</button>
+        <div class="logo" data-translate="app-name">MediCare</div>
+      </div>
+      <button class="settings-btn" onclick="goToSettings()">⚙️</button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Welcome Section -->
+      <section class="welcome">
+        <h1 class="welcome-title" data-translate="good-morning">
+          👋 Good Morning, User!
+        </h1>
+        <p class="welcome-date" id="current-date">Thursday, Oct 30, 2025</p>
+      </section>
+
+      <!-- Overview Section -->
+      <section class="overview">
+        <h2 class="section-title">
+          📊 <span data-translate="todays-overview">Today's Overview</span>
+        </h2>
+        <div class="overview-grid">
+          <div class="overview-card">
+            <div class="overview-number">5/6</div>
+            <div class="overview-label" data-translate="taken">Taken</div>
+          </div>
+          <div class="overview-card">
+            <div class="overview-number">3</div>
+            <div class="overview-label" data-translate="next">Next</div>
+          </div>
+          <div class="overview-card">
+            <div class="overview-number">15</div>
+            <div class="overview-label" data-translate="days">Days</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Actions Section -->
+      <section class="quick-actions">
+        <h2 class="section-title">
+          ⚡ <span data-translate="quick-actions">Quick Actions</span>
+        </h2>
+        <div class="actions-grid">
+          <div class="action-card" onclick="scanPrescription()">
+            <div class="action-icon">📸</div>
+            <div class="action-label" data-translate="scan-prescription">
+              Scan Prescription
+            </div>
+          </div>
+          <div class="action-card" onclick="callDoctor()">
+            <div class="action-icon">📞</div>
+            <div class="action-label" data-translate="call-doctor">
+              Call Doctor
+            </div>
+          </div>
+          <div class="action-card" onclick="medicationInfo()">
+            <div class="action-icon">ℹ️</div>
+            <div class="action-label" data-translate="medication-info">
+              Medication Info
+            </div>
+          </div>
+          <div class="action-card" onclick="reportSideEffect()">
+            <div class="action-icon">⚠️</div>
+            <div class="action-label" data-translate="report-side-effect">
+              Report Side Effect
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Streak Counter Section -->
+      <section class="streak-section">
+        <div class="streak-card">
+          <div class="streak-emoji">🔥</div>
+          <div class="streak-number" id="streakNumber">15</div>
+          <div class="streak-label" data-translate="days-streak">
+            Days Streak!
+          </div>
+          <p class="streak-message" data-translate="streak-message">
+            Keep up the great work!
+          </p>
+        </div>
+      </section>
+
+      <!-- Health Insights Section -->
+      <section class="health-insights">
+        <div class="insight-card">
+          <div class="insight-header">
+            <div class="insight-icon">💡</div>
+            <div class="insight-title" data-translate="health-tip">
+              Health Tip
+            </div>
+          </div>
+          <p class="insight-message" data-translate="insight-message">
+            Taking your medications at the same time every day helps maintain
+            consistent levels in your body and improves effectiveness.
+          </p>
+        </div>
+      </section>
+
+      <!-- Schedule Section -->
+      <section class="schedule">
+        <h2 class="section-title">
+          🕐 <span data-translate="todays-schedule">Today's Schedule</span>
+        </h2>
+
+        <div class="medicine-card" onclick="goToMedicineDetail('aspirin')">
+          <div class="medicine-header">
+            <div class="medicine-icon taken">✓</div>
+            <div class="medicine-info">
+              <div class="medicine-name">Aspirin</div>
+              <div class="medicine-dose">1 tablet • 8:00 AM</div>
+              <div
+                class="medicine-status status-taken"
+                data-translate="taken-status"
+              >
+                TAKEN
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="medicine-card next-card"
+          onclick="goToMedicineDetail('metformin')"
+        >
+          <div class="medicine-header">
+            <div class="medicine-icon next">⏰</div>
+            <div class="medicine-info">
+              <div class="medicine-name">Metformin</div>
+              <div class="medicine-dose">2 tablets • 2:00 PM</div>
+              <div class="medicine-status status-next" data-translate="next-in">
+                Next in 3 hrs
+              </div>
+            </div>
+            <button
+              class="take-btn"
+              onclick="takeMedicine(event, this)"
+              data-translate="take-now"
+            >
+              Take Now
+            </button>
+          </div>
+        </div>
+
+        <div class="medicine-card" onclick="goToMedicineDetail('vitamin-d')">
+          <div class="medicine-header">
+            <div class="medicine-icon upcoming">🔔</div>
+            <div class="medicine-info">
+              <div class="medicine-name">Vitamin D</div>
+              <div class="medicine-dose">1 capsule • 8:00 PM</div>
+              <div
+                class="medicine-status status-upcoming"
+                data-translate="upcoming"
+              >
+                Upcoming
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Upcoming Refills Section -->
+      <section class="refills-section">
+        <h2 class="section-title">
+          📦 <span data-translate="upcoming-refills">Upcoming Refills</span>
+        </h2>
+        <div class="refill-card" onclick="goToMedicineDetail('aspirin')">
+          <div class="refill-icon">💊</div>
+          <div class="refill-info">
+            <div class="refill-name">Aspirin</div>
+            <div class="refill-stock" data-translate="refill-stock-low">
+              Only 5 tablets left
+            </div>
+          </div>
+          <span
+            class="refill-badge badge-warning"
+            data-translate="refill-urgent"
+            >Urgent</span
+          >
+        </div>
+        <div class="refill-card" onclick="goToMedicineDetail('metformin')">
+          <div class="refill-icon">💊</div>
+          <div class="refill-info">
+            <div class="refill-name">Metformin</div>
+            <div class="refill-stock" data-translate="refill-stock-medium">
+              15 tablets remaining
+            </div>
+          </div>
+          <span class="refill-badge badge-info" data-translate="refill-soon"
+            >Soon</span
+          >
+        </div>
+      </section>
+
+      <!-- Emergency Contacts Section -->
+      <section class="emergency-section">
+        <h2 class="section-title">
+          🚨 <span data-translate="emergency-contacts">Emergency Contacts</span>
+        </h2>
+        <div class="contact-card" onclick="callContact('doctor')">
+          <div class="contact-icon">👨‍⚕️</div>
+          <div class="contact-info">
+            <div class="contact-name" data-translate="contact-doctor">
+              Dr. Smith
+            </div>
+            <div class="contact-role" data-translate="contact-role-doctor">
+              Primary Care Physician
+            </div>
+          </div>
+          <div class="contact-phone">📞 Call</div>
+        </div>
+        <div class="contact-card" onclick="callContact('emergency')">
+          <div class="contact-icon">🚑</div>
+          <div class="contact-info">
+            <div class="contact-name" data-translate="contact-emergency">
+              Emergency Services
+            </div>
+            <div class="contact-role" data-translate="contact-role-emergency">
+              24/7 Hotline
+            </div>
+          </div>
+          <div class="contact-phone">📞 Call</div>
+        </div>
+        <div class="contact-card" onclick="callContact('pharmacy')">
+          <div class="contact-icon">💊</div>
+          <div class="contact-info">
+            <div class="contact-name" data-translate="contact-pharmacy">
+              Local Pharmacy
+            </div>
+            <div class="contact-role" data-translate="contact-role-pharmacy">
+              Prescription Refills
+            </div>
+          </div>
+          <div class="contact-phone">📞 Call</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Add Button -->
+    <button class="fab" onclick="goToAddMedicine()">+</button>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="#" class="nav-item active">
+        <div class="nav-icon">🏠</div>
+        <div class="nav-label" data-translate="home">Home</div>
+      </a>
+      <a href="#" class="nav-item" onclick="goToMedicinesList()">
+        <div class="nav-icon">💊</div>
+        <div class="nav-label" data-translate="medicines">Medicines</div>
+      </a>
+      <a href="#" class="nav-item" onclick="goToHistory()">
+        <div class="nav-icon">📅</div>
+        <div class="nav-label" data-translate="history">History</div>
+      </a>
+      <a href="#" class="nav-item" onclick="goToSettings()">
+        <div class="nav-icon">⚙️</div>
+        <div class="nav-label" data-translate="settings">Settings</div>
+      </a>
+    </nav>
+
+    <script>
+      // Multi-language support
+      const translations = {
+        en: {
+          "app-name": "MediCare",
+          "good-morning": "👋 Good Morning, User!",
+          "todays-overview": "Today's Overview",
+          taken: "Taken",
+          next: "Next",
+          days: "Days",
+          "todays-schedule": "Today's Schedule",
+          "taken-status": "TAKEN",
+          "next-in": "Next in 3 hrs",
+          upcoming: "Upcoming",
+          "take-now": "Take Now",
+          "quick-actions": "Quick Actions",
+          "scan-prescription": "Scan Prescription",
+          "call-doctor": "Call Doctor",
+          "medication-info": "Medication Info",
+          "report-side-effect": "Report Side Effect",
+          "days-streak": "Days Streak!",
+          "streak-message": "Keep up the great work!",
+          "health-tip": "Health Tip",
+          "insight-message":
+            "Taking your medications at the same time every day helps maintain consistent levels in your body and improves effectiveness.",
+          "upcoming-refills": "Upcoming Refills",
+          "refill-stock-low": "Only 5 tablets left",
+          "refill-stock-medium": "15 tablets remaining",
+          "refill-urgent": "Urgent",
+          "refill-soon": "Soon",
+          "emergency-contacts": "Emergency Contacts",
+          "contact-doctor": "Dr. Smith",
+          "contact-role-doctor": "Primary Care Physician",
+          "contact-emergency": "Emergency Services",
+          "contact-role-emergency": "24/7 Hotline",
+          "contact-pharmacy": "Local Pharmacy",
+          "contact-role-pharmacy": "Prescription Refills",
+          home: "Home",
+          medicines: "Medicines",
+          history: "History",
+          settings: "Settings",
+        },
+        es: {
+          "app-name": "MediCare",
+          "good-morning": "👋 ¡Buenos Días, Usuario!",
+          "todays-overview": "Resumen de Hoy",
+          taken: "Tomado",
+          next: "Siguiente",
+          days: "Días",
+          "todays-schedule": "Horario de Hoy",
+          "taken-status": "TOMADO",
+          "next-in": "Siguiente en 3 hrs",
+          upcoming: "Próximo",
+          "take-now": "Tomar Ahora",
+          "quick-actions": "Acciones Rápidas",
+          "scan-prescription": "Escanear Receta",
+          "call-doctor": "Llamar Doctor",
+          "medication-info": "Info Medicamento",
+          "report-side-effect": "Reportar Efecto Secundario",
+          "days-streak": "¡Días de Racha!",
+          "streak-message": "¡Sigue con el gran trabajo!",
+          "health-tip": "Consejo de Salud",
+          "insight-message":
+            "Tomar sus medicamentos a la misma hora todos los días ayuda a mantener niveles consistentes en su cuerpo y mejora la efectividad.",
+          "upcoming-refills": "Recargas Próximas",
+          "refill-stock-low": "Solo quedan 5 tabletas",
+          "refill-stock-medium": "15 tabletas restantes",
+          "refill-urgent": "Urgente",
+          "refill-soon": "Pronto",
+          "emergency-contacts": "Contactos de Emergencia",
+          "contact-doctor": "Dr. Smith",
+          "contact-role-doctor": "Médico de Atención Primaria",
+          "contact-emergency": "Servicios de Emergencia",
+          "contact-role-emergency": "Línea 24/7",
+          "contact-pharmacy": "Farmacia Local",
+          "contact-role-pharmacy": "Recargas de Recetas",
+          home: "Inicio",
+          medicines: "Medicinas",
+          history: "Historial",
+          settings: "Ajustes",
+        },
+        fr: {
+          "app-name": "MediCare",
+          "good-morning": "👋 Bonjour, Utilisateur!",
+          "todays-overview": "Aperçu d'Aujourd'hui",
+          taken: "Pris",
+          next: "Suivant",
+          days: "Jours",
+          "todays-schedule": "Programme d'Aujourd'hui",
+          "taken-status": "PRIS",
+          "next-in": "Suivant dans 3h",
+          upcoming: "À venir",
+          "take-now": "Prendre Maintenant",
+          "quick-actions": "Actions Rapides",
+          "scan-prescription": "Scanner Ordonnance",
+          "call-doctor": "Appeler Médecin",
+          "medication-info": "Info Médicament",
+          "report-side-effect": "Signaler Effet Secondaire",
+          "days-streak": "Jours de Suite!",
+          "streak-message": "Continuez ce bon travail!",
+          "health-tip": "Conseil Santé",
+          "insight-message":
+            "Prendre vos médicaments à la même heure chaque jour aide à maintenir des niveaux constants dans votre corps et améliore l'efficacité.",
+          "upcoming-refills": "Renouvellements Prochains",
+          "refill-stock-low": "Seulement 5 comprimés restants",
+          "refill-stock-medium": "15 comprimés restants",
+          "refill-urgent": "Urgent",
+          "refill-soon": "Bientôt",
+          "emergency-contacts": "Contacts d'Urgence",
+          "contact-doctor": "Dr. Smith",
+          "contact-role-doctor": "Médecin Traitant",
+          "contact-emergency": "Services d'Urgence",
+          "contact-role-emergency": "Ligne 24/7",
+          "contact-pharmacy": "Pharmacie Locale",
+          "contact-role-pharmacy": "Renouvellements",
+          home: "Accueil",
+          medicines: "Médicaments",
+          history: "Historique",
+          settings: "Paramètres",
+        },
+        de: {
+          "app-name": "MediCare",
+          "good-morning": "👋 Guten Morgen, Benutzer!",
+          "todays-overview": "Heutige Übersicht",
+          taken: "Genommen",
+          next: "Nächste",
+          days: "Tage",
+          "todays-schedule": "Heutiger Zeitplan",
+          "taken-status": "GENOMMEN",
+          "next-in": "Nächste in 3 Std",
+          upcoming: "Bevorstehend",
+          "take-now": "Jetzt Nehmen",
+          "quick-actions": "Schnellaktionen",
+          "scan-prescription": "Rezept Scannen",
+          "call-doctor": "Arzt Anrufen",
+          "medication-info": "Medikamenten-Info",
+          "report-side-effect": "Nebenwirkung Melden",
+          "days-streak": "Tage Serie!",
+          "streak-message": "Machen Sie weiter so!",
+          "health-tip": "Gesundheitstipp",
+          "insight-message":
+            "Die Einnahme Ihrer Medikamente zur gleichen Zeit jeden Tag hilft, konstante Spiegel in Ihrem Körper aufrechtzuerhalten und verbessert die Wirksamkeit.",
+          "upcoming-refills": "Anstehende Nachfüllungen",
+          "refill-stock-low": "Nur noch 5 Tabletten",
+          "refill-stock-medium": "15 Tabletten übrig",
+          "refill-urgent": "Dringend",
+          "refill-soon": "Bald",
+          "emergency-contacts": "Notfallkontakte",
+          "contact-doctor": "Dr. Smith",
+          "contact-role-doctor": "Hausarzt",
+          "contact-emergency": "Notdienste",
+          "contact-role-emergency": "24/7 Hotline",
+          "contact-pharmacy": "Lokale Apotheke",
+          "contact-role-pharmacy": "Rezept Nachfüllungen",
+          home: "Startseite",
+          medicines: "Medikamente",
+          history: "Verlauf",
+          settings: "Einstellungen",
+        },
+        hi: {
+          "app-name": "मेडिकेयर",
+          "good-morning": "👋 सुप्रभात, उपयोगकर्ता!",
+          "todays-overview": "आज का अवलोकन",
+          taken: "लिया गया",
+          next: "अगला",
+          days: "दिन",
+          "todays-schedule": "आज का कार्यक्रम",
+          "taken-status": "लिया गया",
+          "next-in": "3 घंटे में अगला",
+          upcoming: "आगामी",
+          "take-now": "अभी लें",
+          "quick-actions": "त्वरित कार्य",
+          "scan-prescription": "प्रिस्क्रिप्शन स्कैन करें",
+          "call-doctor": "डॉक्टर को कॉल करें",
+          "medication-info": "दवा की जानकारी",
+          "report-side-effect": "साइड इफेक्ट रिपोर्ट करें",
+          "days-streak": "दिनों की लकीर!",
+          "streak-message": "शानदार काम जारी रखें!",
+          "health-tip": "स्वास्थ्य सुझाव",
+          "insight-message":
+            "अपनी दवाओं को हर दिन एक ही समय पर लेने से आपके शरीर में स्थिर स्तर बनाए रखने और प्रभावशीलता में सुधार करने में मदद मिलती है।",
+          "upcoming-refills": "आगामी रीफिल",
+          "refill-stock-low": "केवल 5 गोलियां बची हैं",
+          "refill-stock-medium": "15 गोलियां शेष",
+          "refill-urgent": "तत्काल",
+          "refill-soon": "जल्द ही",
+          "emergency-contacts": "आपातकालीन संपर्क",
+          "contact-doctor": "डॉ. स्मिथ",
+          "contact-role-doctor": "प्राथमिक देखभाल चिकित्सक",
+          "contact-emergency": "आपातकालीन सेवाएं",
+          "contact-role-emergency": "24/7 हॉटलाइन",
+          "contact-pharmacy": "स्थानीय फार्मेसी",
+          "contact-role-pharmacy": "प्रिस्क्रिप्शन रीफिल",
+          home: "घर",
+          medicines: "दवाइयां",
+          history: "इतिहास",
+          settings: "सेटिंग्स",
+        },
+        zh: {
+          "app-name": "医疗保健",
+          "good-morning": "👋 早上好，用户！",
+          "todays-overview": "今日概览",
+          taken: "已服用",
+          next: "下一个",
+          days: "天",
+          "todays-schedule": "今日计划",
+          "taken-status": "已服用",
+          "next-in": "3小时后下一个",
+          upcoming: "即将到来",
+          "take-now": "立即服用",
+          "quick-actions": "快速操作",
+          "scan-prescription": "扫描处方",
+          "call-doctor": "致电医生",
+          "medication-info": "药物信息",
+          "report-side-effect": "报告副作用",
+          "days-streak": "天连续！",
+          "streak-message": "继续保持出色的工作！",
+          "health-tip": "健康提示",
+          "insight-message":
+            "每天在同一时间服用药物有助于保持体内稳定的药物水平并提高疗效。",
+          "upcoming-refills": "即将续配",
+          "refill-stock-low": "只剩5片",
+          "refill-stock-medium": "剩余15片",
+          "refill-urgent": "紧急",
+          "refill-soon": "即将",
+          "emergency-contacts": "紧急联系人",
+          "contact-doctor": "史密斯医生",
+          "contact-role-doctor": "初级保健医生",
+          "contact-emergency": "紧急服务",
+          "contact-role-emergency": "24/7热线",
+          "contact-pharmacy": "当地药房",
+          "contact-role-pharmacy": "处方续配",
+          home: "首页",
+          medicines: "药物",
+          history: "历史",
+          settings: "设置",
+        },
+      };
+
+      let currentLanguage = "en";
+
+      function updateLanguage() {
+        const elements = document.querySelectorAll("[data-translate]");
+        elements.forEach((element) => {
+          const key = element.getAttribute("data-translate");
+          if (
+            translations[currentLanguage] &&
+            translations[currentLanguage][key]
+          ) {
+            element.textContent = translations[currentLanguage][key];
+          }
+        });
+      }
+
+      function setCurrentDate() {
+        const now = new Date();
+        const options = {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        };
+        document.getElementById("current-date").textContent =
+          now.toLocaleDateString("en-US", options);
+      }
+
+      function takeMedicine(event, button) {
+        event.stopPropagation();
+
+        // Animation
+        button.style.transform = "scale(0.9)";
+
+        setTimeout(() => {
+          button.textContent = "✓ Taken";
+          button.className = "taken-btn";
+          button.style.transform = "scale(1)";
+
+          // Update the icon and status
+          const card = button.closest(".medicine-card");
+          const icon = card.querySelector(".medicine-icon");
+          const status = card.querySelector(".medicine-status");
+
+          icon.className = "medicine-icon taken";
+          icon.textContent = "✓";
+          status.className = "medicine-status status-taken";
+          status.textContent = "TAKEN";
+
+          // Remove next card styling
+          card.classList.remove("next-card");
+
+          showToast("Medicine taken successfully! 💊", "success");
+        }, 150);
+      }
+
+      function showToast(message, type = "success") {
+        const toast = document.createElement("div");
+        toast.className = `toast`;
+        toast.textContent = message;
+
+        const colors = {
+          success: "#10B981",
+          warning: "#F59E0B",
+          error: "#EF4444",
+          info: "#4F46E5",
+        };
+
+        toast.style.background = colors[type] || colors.success;
+
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+          toast.classList.add("show");
+        }, 100);
+
+        setTimeout(() => {
+          toast.classList.remove("show");
+          setTimeout(() => {
+            if (document.body.contains(toast)) {
+              document.body.removeChild(toast);
+            }
+          }, 300);
+        }, 3000);
+      }
+
+      // Quick Actions Functions
+      function scanPrescription() {
+        showToast("📸 Opening camera to scan prescription...", "info");
+        // In a real app, this would open the camera
+      }
+
+      function callDoctor() {
+        showToast("📞 Calling your doctor...", "info");
+        // In a real app, this would initiate a phone call
+      }
+
+      function medicationInfo() {
+        showToast("ℹ️ Opening medication information...", "info");
+        // In a real app, this would show detailed drug information
+      }
+
+      function reportSideEffect() {
+        showToast("⚠️ Opening side effect report form...", "warning");
+        // In a real app, this would open a form to report side effects
+      }
+
+      // Contact Functions
+      function callContact(type) {
+        const messages = {
+          doctor: "📞 Calling Dr. Smith...",
+          emergency: "🚑 Calling Emergency Services...",
+          pharmacy: "💊 Calling Local Pharmacy...",
+        };
+        showToast(messages[type] || "Calling...", "info");
+        // In a real app, this would initiate a phone call
+      }
+
+      // Navigation functions
+      function goToAddMedicine() {
+        window.location.href = "add-medicine.html";
+      }
+
+      function goToMedicinesList() {
+        window.location.href = "medicines-list.html";
+      }
+
+      function goToHistory() {
+        window.location.href = "history.html";
+      }
+
+      function goToSettings() {
+        window.location.href = "settings.html";
+      }
+
+      function goToMedicineDetail(medicineId) {
+        window.location.href = `medicine-detail.html?id=${medicineId}`;
+      }
+
+      // Dark mode check
+      function checkDarkMode() {
+        const isDark = localStorage.getItem("medicare-dark-mode") === "true";
+        if (isDark) {
+          document.body.classList.add("dark");
+        }
+      }
+
+      // Load language preference
+      function loadLanguagePreference() {
+        const savedLanguage = localStorage.getItem("medicare-language");
+        if (savedLanguage && translations[savedLanguage]) {
+          currentLanguage = savedLanguage;
+          updateLanguage();
+        }
+      }
+
+      // Initialize
+      window.addEventListener("load", function () {
+        setCurrentDate();
+        checkDarkMode();
+        loadLanguagePreference();
+      });
+
+      // Add click animation to cards
+      document.addEventListener("click", function (e) {
+        const card = e.target.closest(".medicine-card");
+        if (card && !e.target.closest(".take-btn")) {
+          card.style.transform = "scale(0.98)";
+          setTimeout(() => {
+            card.style.transform = "";
+          }, 150);
+        }
+      });
+    </script>
+  </body>
+</html>

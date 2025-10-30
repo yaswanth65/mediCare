@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medicine History - MediCare</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #4f46e5;
+        --primary-light: #6366f1;
+        --primary-dark: #3730a3;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --background: #f9fafb;
+        --surface: #ffffff;
+        --text: #111827;
+        --text-secondary: #6b7280;
+        --border: #e5e7eb;
+        --radius: 12px;
+        --radius-lg: 16px;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+        --transition: all 200ms ease-out;
+        --transition-slow: all 400ms ease-out;
+      }
+
+      .dark {
+        --background: #111827;
+        --surface: #1f2937;
+        --text: #f9fafb;
+        --text-secondary: #9ca3af;
+        --border: #374151;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--background);
+        color: var(--text);
+        min-height: 100vh;
+        transition: var(--transition-slow);
+      }
+
+      /* Header */
+      .header {
+        background: var(--surface);
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        animation: slideDown 0.5s ease-out;
+      }
+
+      @keyframes slideDown {
+        0% {
+          transform: translateY(-100%);
+        }
+        100% {
+          transform: translateY(0);
+        }
+      }
+
+      .back-btn {
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: var(--text);
+        padding: 8px;
+        border-radius: 8px;
+        transition: var(--transition);
+      }
+
+      .back-btn:hover {
+        background: var(--background);
+      }
+
+      .header-title {
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      /* Main Content */
+      .main {
+        padding: 24px;
+        max-width: 800px;
+        margin: 0 auto;
+        animation: fadeInUp 0.6s ease-out 0.2s both;
+      }
+
+      @keyframes fadeInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Calendar Section */
+      .calendar-section {
+        margin-bottom: 32px;
+      }
+
+      .calendar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        background: var(--surface);
+        padding: 16px 24px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+      }
+
+      .calendar-nav {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .nav-btn {
+        background: var(--primary);
+        color: white;
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition);
+        font-size: 16px;
+      }
+
+      .nav-btn:hover {
+        background: var(--primary-dark);
+        transform: scale(1.1);
+      }
+
+      .nav-btn:active {
+        transform: scale(0.95);
+      }
+
+      .month-year {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--text);
+        min-width: 200px;
+        text-align: center;
+      }
+
+      /* Calendar Grid */
+      .calendar-container {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        animation: scaleIn 0.6s ease-out 0.4s both;
+      }
+
+      @keyframes scaleIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+      }
+
+      .calendar-header-cell {
+        padding: 16px 8px;
+        text-align: center;
+        font-weight: 600;
+        color: var(--text-secondary);
+        background: var(--background);
+        border-bottom: 1px solid var(--border);
+        font-size: 14px;
+      }
+
+      .calendar-cell {
+        padding: 12px 8px;
+        text-align: center;
+        border: 1px solid var(--border);
+        cursor: pointer;
+        transition: var(--transition);
+        position: relative;
+        min-height: 60px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        animation: fadeIn 0.4s ease-out;
+      }
+
+      .calendar-cell:hover {
+        background: rgba(79, 70, 229, 0.05);
+        transform: scale(1.02);
+      }
+
+      .calendar-cell.other-month {
+        color: var(--text-secondary);
+        opacity: 0.5;
+      }
+
+      .calendar-cell.selected {
+        background: var(--primary);
+        color: white;
+      }
+
+      .calendar-cell.today {
+        background: rgba(79, 70, 229, 0.1);
+        border-color: var(--primary);
+        font-weight: 600;
+      }
+
+      .date-number {
+        font-size: 16px;
+        font-weight: 500;
+        margin-bottom: 4px;
+      }
+
+      .date-indicator {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin: 1px;
+      }
+
+      .indicator-all {
+        background: var(--success);
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      .indicator-partial {
+        background: var(--warning);
+      }
+
+      .indicator-missed {
+        background: var(--danger);
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.6;
+        }
+      }
+
+      /* Legend */
+      .legend {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        margin-top: 16px;
+        padding: 16px;
+        background: var(--surface);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        animation: slideInUp 0.6s ease-out 0.6s both;
+      }
+
+      @keyframes slideInUp {
+        0% {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+      }
+
+      .legend-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+      }
+
+      .legend-all {
+        background: var(--success);
+      }
+      .legend-partial {
+        background: var(--warning);
+      }
+      .legend-missed {
+        background: var(--danger);
+      }
+
+      /* Stats Section */
+      .stats-section {
+        margin-bottom: 32px;
+      }
+
+      .section-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .stat-card {
+        background: var(--surface);
+        padding: 24px;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        text-align: center;
+        transition: var(--transition);
+        animation: slideInLeft 0.6s ease-out;
+      }
+
+      .stat-card:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+      .stat-card:nth-child(2) {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes slideInLeft {
+        0% {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .stat-number {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .stat-label {
+        font-size: 14px;
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+
+      .adherence-progress {
+        width: 100%;
+        height: 8px;
+        background: var(--border);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-top: 12px;
+      }
+
+      .adherence-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--success), #059669);
+        border-radius: 4px;
+        transition: width 1s ease-out;
+        animation: fillAdherence 1.5s ease-out 0.8s both;
+      }
+
+      @keyframes fillAdherence {
+        0% {
+          width: 0%;
+        }
+        100% {
+          width: 88%;
+        }
+      }
+
+      /* Day Details */
+      .day-details {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        animation: slideInUp 0.6s ease-out 0.8s both;
+      }
+
+      .details-header {
+        padding: 20px 24px;
+        background: var(--primary);
+        color: white;
+        font-weight: 600;
+        font-size: 18px;
+      }
+
+      .details-content {
+        padding: 24px;
+      }
+
+      .medicine-log {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .log-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px;
+        background: var(--background);
+        border-radius: var(--radius);
+        transition: var(--transition);
+      }
+
+      .log-item:hover {
+        transform: translateX(4px);
+        box-shadow: var(--shadow);
+      }
+
+      .log-status {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+
+      .log-status.taken {
+        background: var(--success);
+        color: white;
+      }
+
+      .log-status.missed {
+        background: var(--danger);
+        color: white;
+      }
+
+      .log-info {
+        flex: 1;
+      }
+
+      .log-medicine {
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .log-time {
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .main {
+          padding: 16px;
+        }
+
+        .calendar-header {
+          padding: 12px 16px;
+        }
+
+        .month-year {
+          font-size: 20px;
+          min-width: 150px;
+        }
+
+        .calendar-cell {
+          min-height: 50px;
+          padding: 8px 4px;
+        }
+
+        .date-number {
+          font-size: 14px;
+        }
+
+        .date-indicator {
+          width: 6px;
+          height: 6px;
+        }
+
+        .legend {
+          flex-wrap: wrap;
+          gap: 16px;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .header {
+          padding: 12px 16px;
+        }
+
+        .main {
+          padding: 12px;
+        }
+
+        .calendar-header-cell {
+          padding: 12px 4px;
+          font-size: 12px;
+        }
+
+        .calendar-cell {
+          min-height: 40px;
+          padding: 6px 2px;
+        }
+
+        .date-number {
+          font-size: 12px;
+        }
+
+        .stat-card {
+          padding: 16px;
+        }
+
+        .stat-number {
+          font-size: 24px;
+        }
+
+        .details-header {
+          padding: 16px 20px;
+          font-size: 16px;
+        }
+
+        .details-content {
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <button class="back-btn" onclick="goBack()">←</button>
+      <h1 class="header-title" data-translate="medicine-history">
+        Medicine History
+      </h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Calendar Section -->
+      <section class="calendar-section">
+        <div class="calendar-header">
+          <div class="calendar-nav">
+            <button class="nav-btn" onclick="previousMonth()">‹</button>
+            <div class="month-year" id="monthYear">October 2025</div>
+            <button class="nav-btn" onclick="nextMonth()">›</button>
+          </div>
+        </div>
+
+        <div class="calendar-container">
+          <div class="calendar-grid">
+            <!-- Calendar Header -->
+            <div class="calendar-header-cell" data-translate="sun">Sun</div>
+            <div class="calendar-header-cell" data-translate="mon">Mon</div>
+            <div class="calendar-header-cell" data-translate="tue">Tue</div>
+            <div class="calendar-header-cell" data-translate="wed">Wed</div>
+            <div class="calendar-header-cell" data-translate="thu">Thu</div>
+            <div class="calendar-header-cell" data-translate="fri">Fri</div>
+            <div class="calendar-header-cell" data-translate="sat">Sat</div>
+            <!-- Calendar Days will be inserted here by JavaScript -->
+          </div>
+        </div>
+
+        <div class="legend">
+          <div class="legend-item">
+            <div class="legend-dot legend-all"></div>
+            <span data-translate="all-taken">All taken</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot legend-partial"></div>
+            <span data-translate="partially-taken">Partially taken</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot legend-missed"></div>
+            <span data-translate="missed">Missed</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Section -->
+      <section class="stats-section">
+        <h2 class="section-title">
+          📊 <span data-translate="this-month">This Month</span>
+        </h2>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number">88%</div>
+            <div class="stat-label" data-translate="adherence">Adherence</div>
+            <div class="adherence-progress">
+              <div class="adherence-fill"></div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">156</div>
+            <div class="stat-label" data-translate="doses-taken">
+              Doses Taken
+            </div>
+          </div>
+        </div>
+
+        <div class="day-details">
+          <div class="details-header" id="selectedDate">Oct 30, 2025</div>
+          <div class="details-content">
+            <div class="medicine-log" id="medicineLog">
+              <div class="log-item">
+                <div class="log-status taken">✓</div>
+                <div class="log-info">
+                  <div class="log-medicine">Aspirin</div>
+                  <div class="log-time">8:00 AM - Taken on time</div>
+                </div>
+              </div>
+              <div class="log-item">
+                <div class="log-status taken">✓</div>
+                <div class="log-info">
+                  <div class="log-medicine">Metformin</div>
+                  <div class="log-time">9:00 AM - Taken on time</div>
+                </div>
+              </div>
+              <div class="log-item">
+                <div class="log-status missed">✗</div>
+                <div class="log-info">
+                  <div class="log-medicine">Vitamin D</div>
+                  <div class="log-time">8:00 PM - Missed</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Multi-language support
+      const translations = {
+        en: {
+          "medicine-history": "Medicine History",
+          sun: "Sun",
+          mon: "Mon",
+          tue: "Tue",
+          wed: "Wed",
+          thu: "Thu",
+          fri: "Fri",
+          sat: "Sat",
+          "all-taken": "All taken",
+          "partially-taken": "Partially taken",
+          missed: "Missed",
+          "this-month": "This Month",
+          adherence: "Adherence",
+          "doses-taken": "Doses Taken",
+        },
+        es: {
+          "medicine-history": "Historial de Medicinas",
+          sun: "Dom",
+          mon: "Lun",
+          tue: "Mar",
+          wed: "Mié",
+          thu: "Jue",
+          fri: "Vie",
+          sat: "Sáb",
+          "all-taken": "Todo tomado",
+          "partially-taken": "Parcialmente tomado",
+          missed: "Perdido",
+          "this-month": "Este Mes",
+          adherence: "Adherencia",
+          "doses-taken": "Dosis Tomadas",
+        },
+        fr: {
+          "medicine-history": "Historique des Médicaments",
+          sun: "Dim",
+          mon: "Lun",
+          tue: "Mar",
+          wed: "Mer",
+          thu: "Jeu",
+          fri: "Ven",
+          sat: "Sam",
+          "all-taken": "Tout pris",
+          "partially-taken": "Partiellement pris",
+          missed: "Manqué",
+          "this-month": "Ce Mois",
+          adherence: "Adhérence",
+          "doses-taken": "Doses Prises",
+        },
+        de: {
+          "medicine-history": "Medikamentenhistorie",
+          sun: "So",
+          mon: "Mo",
+          tue: "Di",
+          wed: "Mi",
+          thu: "Do",
+          fri: "Fr",
+          sat: "Sa",
+          "all-taken": "Alles genommen",
+          "partially-taken": "Teilweise genommen",
+          missed: "Verpasst",
+          "this-month": "Dieser Monat",
+          adherence: "Einhaltung",
+          "doses-taken": "Dosen Genommen",
+        },
+        hi: {
+          "medicine-history": "दवा का इतिहास",
+          sun: "रवि",
+          mon: "सोम",
+          tue: "मंग",
+          wed: "बुध",
+          thu: "गुरु",
+          fri: "शुक्र",
+          sat: "शनि",
+          "all-taken": "सभी लिया गया",
+          "partially-taken": "आंशिक रूप से लिया गया",
+          missed: "छूटा",
+          "this-month": "इस महीने",
+          adherence: "पालन",
+          "doses-taken": "लिए गए डोज़",
+        },
+        zh: {
+          "medicine-history": "用药历史",
+          sun: "日",
+          mon: "一",
+          tue: "二",
+          wed: "三",
+          thu: "四",
+          fri: "五",
+          sat: "六",
+          "all-taken": "全部服用",
+          "partially-taken": "部分服用",
+          missed: "错过",
+          "this-month": "本月",
+          adherence: "依从性",
+          "doses-taken": "已服用剂量",
+        },
+      };
+
+      let currentLanguage = "en";
+      let currentDate = new Date();
+      let selectedDate = new Date();
+
+      const monthNames = [
+        "January",
+        "February",
+        "March",
+        "April",
+        "May",
+        "June",
+        "July",
+        "August",
+        "September",
+        "October",
+        "November",
+        "December",
+      ];
+
+      function updateLanguage() {
+        const elements = document.querySelectorAll("[data-translate]");
+        elements.forEach((element) => {
+          const key = element.getAttribute("data-translate");
+          if (
+            translations[currentLanguage] &&
+            translations[currentLanguage][key]
+          ) {
+            element.textContent = translations[currentLanguage][key];
+          }
+        });
+      }
+
+      function generateCalendar() {
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+
+        // Update month/year display
+        document.getElementById(
+          "monthYear"
+        ).textContent = `${monthNames[month]} ${year}`;
+
+        // Get first day of month and number of days
+        const firstDay = new Date(year, month, 1);
+        const lastDay = new Date(year, month + 1, 0);
+        const daysInMonth = lastDay.getDate();
+        const startingDayOfWeek = firstDay.getDay();
+
+        // Calculate previous month days to show
+        const prevMonth = new Date(year, month - 1, 0);
+        const daysInPrevMonth = prevMonth.getDate();
+
+        const calendarGrid = document.querySelector(".calendar-grid");
+
+        // Remove all existing calendar cells (keep only header cells)
+        const existingCells = calendarGrid.querySelectorAll(".calendar-cell");
+        existingCells.forEach((cell) => cell.remove());
+
+        // Add previous month days
+        for (let i = startingDayOfWeek - 1; i >= 0; i--) {
+          const day = daysInPrevMonth - i;
+          const cell = createCalendarCell(day, true, false);
+          calendarGrid.appendChild(cell);
+        }
+
+        // Add current month days
+        for (let day = 1; day <= daysInMonth; day++) {
+          const isToday = isDateToday(year, month, day);
+          const cell = createCalendarCell(day, false, isToday);
+          calendarGrid.appendChild(cell);
+        }
+
+        // Add next month days to fill the grid
+        const totalCellsAdded = startingDayOfWeek + daysInMonth;
+        const remainingCells = 42 - totalCellsAdded; // 6 rows × 7 days
+
+        for (let day = 1; day <= remainingCells; day++) {
+          const cell = createCalendarCell(day, true, false);
+          calendarGrid.appendChild(cell);
+        }
+      }
+
+      function createCalendarCell(day, isOtherMonth, isToday) {
+        const cell = document.createElement("div");
+        cell.className = "calendar-cell";
+
+        if (isOtherMonth) {
+          cell.classList.add("other-month");
+        }
+
+        if (isToday) {
+          cell.classList.add("today");
+        }
+
+        const dateNumber = document.createElement("div");
+        dateNumber.className = "date-number";
+        dateNumber.textContent = day;
+        cell.appendChild(dateNumber);
+
+        // Add medicine status indicators (sample data)
+        if (!isOtherMonth && !isToday) {
+          const indicators = getMedicineStatus(day);
+          indicators.forEach((status) => {
+            const indicator = document.createElement("div");
+            indicator.className = `date-indicator indicator-${status}`;
+            cell.appendChild(indicator);
+          });
+        }
+
+        // Add click event
+        cell.addEventListener("click", () => {
+          selectDate(cell, day, isOtherMonth);
+        });
+
+        return cell;
+      }
+
+      function getMedicineStatus(day) {
+        // Sample medicine status data
+        const statusMap = {
+          1: ["all"],
+          2: ["all"],
+          3: ["partial"],
+          4: ["all"],
+          5: ["missed"],
+          6: ["all"],
+          7: ["all"],
+          8: ["partial"],
+          9: ["all"],
+          10: ["all"],
+          11: ["missed"],
+          12: ["all"],
+          13: ["all"],
+          14: ["partial"],
+          15: ["all"],
+          16: ["all"],
+          17: ["missed"],
+          18: ["all"],
+          19: ["all"],
+          20: ["partial"],
+          21: ["all"],
+          22: ["all"],
+          23: ["all"],
+          24: ["missed"],
+          25: ["all"],
+          26: ["partial"],
+          27: ["all"],
+          28: ["all"],
+          29: ["all"],
+          30: ["partial"],
+        };
+
+        return statusMap[day] || [];
+      }
+
+      function isDateToday(year, month, day) {
+        const today = new Date();
+        return (
+          year === today.getFullYear() &&
+          month === today.getMonth() &&
+          day === today.getDate()
+        );
+      }
+
+      function selectDate(cell, day, isOtherMonth) {
+        // Remove previous selection
+        document.querySelectorAll(".calendar-cell.selected").forEach((c) => {
+          c.classList.remove("selected");
+        });
+
+        // Add selection to clicked cell
+        cell.classList.add("selected");
+
+        // Update selected date
+        const year = currentDate.getFullYear();
+        let month = currentDate.getMonth();
+
+        if (isOtherMonth) {
+          if (day > 15) {
+            month -= 1;
+          } else {
+            month += 1;
+          }
+        }
+
+        selectedDate = new Date(year, month, day);
+        updateDayDetails();
+      }
+
+      function updateDayDetails() {
+        const options = {
+          weekday: "short",
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        };
+        const dateString = selectedDate.toLocaleDateString("en-US", options);
+        document.getElementById("selectedDate").textContent = dateString;
+
+        // Update medicine log (sample data)
+        updateMedicineLog(selectedDate.getDate());
+      }
+
+      function updateMedicineLog(day) {
+        const medicineLog = document.getElementById("medicineLog");
+
+        // Sample medicine log data
+        const logData = {
+          30: [
+            {
+              name: "Aspirin",
+              time: "8:00 AM",
+              status: "taken",
+              note: "Taken on time",
+            },
+            {
+              name: "Metformin",
+              time: "9:00 AM",
+              status: "taken",
+              note: "Taken on time",
+            },
+            {
+              name: "Vitamin D",
+              time: "8:00 PM",
+              status: "missed",
+              note: "Missed",
+            },
+          ],
+          29: [
+            {
+              name: "Aspirin",
+              time: "8:00 AM",
+              status: "taken",
+              note: "Taken on time",
+            },
+            {
+              name: "Metformin",
+              time: "9:00 AM",
+              status: "taken",
+              note: "Taken 30 minutes late",
+            },
+            {
+              name: "Vitamin D",
+              time: "8:00 PM",
+              status: "taken",
+              note: "Taken on time",
+            },
+          ],
+        };
+
+        const dayData = logData[day] || logData[30];
+
+        medicineLog.innerHTML = "";
+        dayData.forEach((item, index) => {
+          const logItem = document.createElement("div");
+          logItem.className = "log-item";
+          logItem.style.animationDelay = `${index * 0.1}s`;
+
+          logItem.innerHTML = `
+                    <div class="log-status ${item.status}">
+                        ${item.status === "taken" ? "✓" : "✗"}
+                    </div>
+                    <div class="log-info">
+                        <div class="log-medicine">${item.name}</div>
+                        <div class="log-time">${item.time} - ${item.note}</div>
+                    </div>
+                `;
+
+          medicineLog.appendChild(logItem);
+        });
+      }
+
+      function previousMonth() {
+        currentDate.setMonth(currentDate.getMonth() - 1);
+        generateCalendar();
+      }
+
+      function nextMonth() {
+        currentDate.setMonth(currentDate.getMonth() + 1);
+        generateCalendar();
+      }
+
+      function goBack() {
+        window.location.href = "dashboard.html";
+      }
+
+      // Dark mode check
+      function checkDarkMode() {
+        const isDark = localStorage.getItem("medicare-dark-mode") === "true";
+        if (isDark) {
+          document.body.classList.add("dark");
+        }
+      }
+
+      // Load language preference
+      function loadLanguagePreference() {
+        const savedLanguage = localStorage.getItem("medicare-language");
+        if (savedLanguage && translations[savedLanguage]) {
+          currentLanguage = savedLanguage;
+          updateLanguage();
+        }
+      }
+
+      // Initialize
+      window.addEventListener("load", function () {
+        checkDarkMode();
+        loadLanguagePreference();
+        generateCalendar();
+        updateDayDetails();
+      });
+    </script>
+  </body>
+</html>
